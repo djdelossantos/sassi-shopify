@@ -1161,6 +1161,9 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
    grey-filled, so they'd vanish into the panel. White lifts them back out. */
 .fill-panel .contact__success,
 .fill-panel .contact__errors { background: var(--color-bg-primary); }
+/* Fields on a grey panel go white, as the Affiliate form's do — a transparent
+   field there reads as a hole in the panel rather than a place to type. */
+.fill-panel .field { background: var(--color-bg-primary); }
 
 @media (min-width: 900px) {
   .fill-panel { padding: var(--space-32); }
@@ -1307,7 +1310,7 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
      - .contact__intro opens it, as on Contact and Affiliate;
      - the photo + copy and the demo are .contact__grid splits (Contact's row);
      - Why is the homepage's lifestyle tiles under a heading row;
-     - Quote is a "heading | form" band, 40/60 so the form gets the room;
+     - Questions and Quote share one centred 800px column (.gifting__centred);
      - Steps, Pricing, Paperwork and Questions stack the heading over the body
        (.gifting__band-stack), so the page doesn't run on one split throughout.
    Spacing is all from the scale: bands 48/16 on mobile, 80/40 on desktop (the
@@ -1372,10 +1375,11 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 .gifting__price-unit { margin-top: var(--space-8); font-size: var(--font-size-16); color: var(--color-white-85); }
 .gifting__pricing .list-note { margin-top: 0; }
 
-/* Questions: one centred column at the brand-intro copy measure (800px), so a
-   question and its plus icon don't end up 1,300px apart. */
-.gifting__faq { max-width: 800px; margin-inline: auto; }
-.gifting__faq .gifting__band-head { text-align: center; }
+/* Questions and Quote: one centred column at the brand-intro copy measure
+   (800px), heading centred over its content, so the two read as one aligned pair
+   — and a question and its plus icon don't end up 1,300px apart. */
+.gifting__centred { max-width: 800px; margin-inline: auto; }
+.gifting__centred .gifting__band-head { text-align: center; }
 
 /* Bags — the Shop page's grid exactly: heading inset to the gutter, cards
    full-bleed, 2 across on mobile. Three across on desktop instead of the shop's
@@ -1429,8 +1433,6 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
     gap: clamp(40px, 5vw, 80px); align-items: start;
   }
   .gifting__band-stack { gap: var(--space-40); }
-  /* Quote: 40/60 — the form needs the width more than the heading does. */
-  .gifting__band-grid--quote { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 
   .gifting__why { padding-top: var(--space-80); }
   .gifting__why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1451,13 +1453,9 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .gifting__price { font-size: var(--font-size-56); line-height: 1.05; }
 
   .gifting__bags { padding: var(--space-80) 0; }
-  /* Title left, note right on one baseline — the Shop head's arrangement. The
-     note keeps the homepage strip's 44ch measure. */
-  .gifting__head {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-16);
-    padding: 0 var(--space-40) var(--space-24);
-  }
-  .gifting__head .gifting__band-sub { max-width: 44ch; text-align: right; }
+  /* Title with its note underneath — Contact's title + note pairing. No measure
+     on the note: these are single sentences and read best on one line. */
+  .gifting__head { padding: 0 var(--space-40) var(--space-24); }
   .gifting__bag-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24) var(--space-16); padding: 0; }
   .gifting__footnote { padding: var(--space-8) var(--space-40) 0; }
 }

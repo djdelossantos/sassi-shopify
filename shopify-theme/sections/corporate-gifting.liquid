@@ -11,7 +11,7 @@
     pricing   the dark strip (homepage affiliate strip treatment), price-led
     paperwork a light-grey band (.fill-panel's fill), heading over a row
     faq       heading over .accordion rows at a readable width
-    quote     50/50 band, form in a .fill-panel as on Affiliate
+    quote     heading over a .fill-panel form, centred like the FAQ
 
   One section rather than several, for two reasons:
    - the form's "Models of interest" checkboxes are built from the bag blocks,
@@ -265,7 +265,7 @@
 
   {%- if faqs.size > 0 -%}
     <div class="gifting__band" data-section-theme="light">
-      <div class="gifting__band-stack gifting__faq">
+      <div class="gifting__band-stack gifting__centred">
         <div class="gifting__band-head reveal">
           <h2 class="contact__section-title">{{ section.settings.faq_heading }}</h2>
         </div>
@@ -282,7 +282,7 @@
   {%- endif -%}
 
   <div class="gifting__band" id="quote" data-section-theme="light">
-    <div class="gifting__band-grid gifting__band-grid--quote">
+    <div class="gifting__band-stack gifting__centred">
       <div class="gifting__band-head reveal">
         <h2 class="contact__section-title">{{ section.settings.quote_heading }}</h2>
         {%- if section.settings.quote_sub != blank -%}
