@@ -1152,9 +1152,33 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
    line, and the homepage strip's white-85 for body copy. */
 [data-section-theme="dark"] .feature-list__item { border-left-color: rgba(255, 255, 255, 0.25); }
 [data-section-theme="dark"] .feature-list__copy { color: var(--color-white-85); }
+/* Same swap for the bullet list and its note on obsidian. The note drops to the
+   footer placeholder's 60% white — quieter than the list, still readable. */
+[data-section-theme="dark"] .bullet-list li { color: var(--color-white-85); }
+[data-section-theme="dark"] .list-note { border-top-color: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.6); }
+
+/* A form inside a filled panel: Contact's success/error banners are themselves
+   grey-filled, so they'd vanish into the panel. White lifts them back out. */
+.fill-panel .contact__success,
+.fill-panel .contact__errors { background: var(--color-bg-primary); }
 
 @media (min-width: 900px) {
   .fill-panel { padding: var(--space-32); }
+  /* --row: the same items laid side by side instead of stacked, for a list that
+     has the full page width to itself. Columns are taken from the item count
+     (auto columns), so three items make three equal columns, four make four. */
+  .step-list--row,
+  .feature-list--row {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 80px);
+  }
+  /* Side by side, the row stretches every step to the tallest one. A step is a
+     small grid of its own, so that spare height went into its rows and pushed
+     the copy away from the title wherever a neighbour's copy wrapped. Pack the
+     rows at the top instead. (Feature items stretching is wanted: their side
+     rules then line up.) */
+  .step-list--row .step-list__item { align-content: start; }
+  .bullet-list--row { flex-direction: row; flex-wrap: wrap; gap: var(--space-8) var(--space-32); }
 }
 
 /* ==========================================================================
@@ -1279,25 +1303,27 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 
 /* ==========================================================================
    Corporate Gifting page — sections/corporate-gifting.liquid.
-   Layout only: every component inside is shared. Both layout ideas are lifted
-   from existing pages rather than invented here:
-     - the hero and the demo are .contact__grid splits (Contact's 50/50 row);
-     - every text band is a 50/50 "heading | body" row with the Affiliate grid's
-       ratio and gap, so the section headings line up down the whole page and
-       the body copy keeps a readable measure instead of running 1,360px wide.
+   Layout only: every component inside is shared, and the layouts come from
+   existing pages rather than being invented here:
+     - .contact__intro opens it, as on Contact and Affiliate;
+     - the photo + copy and the demo are .contact__grid splits (Contact's row);
+     - Why and Quote are 50/50 "heading | body" bands (the Affiliate grid);
+     - Steps, Pricing, Paperwork and Questions stack the heading over the body
+       (.gifting__band-stack), so the page doesn't run on one split throughout.
    Spacing is all from the scale: bands 48/16 on mobile, 80/40 on desktop (the
    Contact content column's 80, the site's 40px desktop gutter).
    ========================================================================== */
 
 /* Rows are divided by the content-page hairline (.contact__intro's border) —
-   except into and out of the dark band, where the change of tone does it. */
+   except where a filled band (dark or grey) starts or ends, since the change of
+   tone already does it, and after the intro, which draws its own line. */
 .gifting > * + * { border-top: 1px solid var(--color-neutral-grey-35); }
+.gifting > .contact__intro + *,
 .gifting > .gifting__band--dark,
-.gifting > .gifting__band--dark + * { border-top: 0; }
+.gifting > .gifting__band--dark + *,
+.gifting > .gifting__band--subtle,
+.gifting > .gifting__band--subtle + * { border-top: 0; }
 
-/* Hero. This split stands where a content page's intro band would, so it takes
-   the intro's header clearance: 100px on mobile, 180px on desktop. */
-.gifting__hero-content { padding-top: 100px; }
 /* Mobile: full-width stacked buttons, 8 apart, 32 below the copy — the 404's
    action row. Desktop lays them side by side (below). */
 .gifting__actions {
@@ -1307,6 +1333,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 
 .gifting__band { position: relative; padding: var(--space-48) var(--space-16); }
 .gifting__band-grid { display: flex; flex-direction: column; gap: var(--space-24); }
+/* Heading over body, full width — the non-split band. */
+.gifting__band-stack { display: flex; flex-direction: column; gap: var(--space-24); }
 /* The note under a section title — Contact's title + note pairing
    (.contact__section-title, then 14px secondary). */
 .gifting__band-sub { font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary); }
@@ -1316,12 +1344,27 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   overflow: hidden;
   background: var(--color-bg-inverse); color: var(--color-text-on-inverse);
 }
-.gifting__band--dark .gifting__band-grid { position: relative; z-index: 1; } /* above the grain */
+.gifting__band--dark .gifting__band-stack { position: relative; z-index: 1; } /* above the grain */
 .gifting__band--dark .gifting__band-sub { color: var(--color-white-85); }
+/* Light-grey band — the same fill as .fill-panel, so the two read as one family. */
+.gifting__band--subtle { background: var(--color-bg-subtle); }
 
-/* Volume pricing: 24 between the price block and its points, as between the
-   Affiliate form card's heading and its form. */
-.gifting__price-points { margin-top: var(--space-24); }
+/* Volume pricing. The price is the offer, so it's set at the site's display
+   heading scale — .brand-intro__heading's 40 / 56, 800, -0.98 — the biggest
+   type step short of the hero. Its unit takes the homepage strip's sub
+   (16, white-85). The stack's own gap spaces everything, so the actions row and
+   the note drop their usual top margins here. */
+.gifting__price {
+  font-size: 40px; font-weight: var(--font-weight-800);
+  line-height: 1.1; letter-spacing: var(--letter-spacing-neg-0-98);
+}
+.gifting__price-unit { margin-top: var(--space-8); font-size: var(--font-size-16); color: var(--color-white-85); }
+.gifting__pricing .gifting__actions,
+.gifting__pricing .list-note { margin-top: 0; }
+
+/* Questions: one column at the brand-intro copy measure (800px), so a question
+   and its plus icon don't end up 1,300px apart. */
+.gifting__faq { max-width: 800px; }
 
 /* Bags — the Shop page's grid exactly: heading inset to the gutter, cards
    full-bleed, 2 across on mobile. Three across on desktop instead of the shop's
@@ -1362,7 +1405,6 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
      the logo half-invisible. Copy stays first in the DOM so mobile still leads
      with the headline; row-reverse only swaps the desktop sides. */
   .contact__grid.gifting__hero { flex-direction: row-reverse; }
-  .gifting__hero-content { padding-top: 180px; padding-bottom: var(--space-80); }
   /* Side by side; 240px is the Shop's Load More width, wide enough that the
      label and arrow sit apart rather than touching. Wraps if the column is narrow. */
   .gifting__actions { flex-direction: row; flex-wrap: wrap; }
@@ -1375,6 +1417,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(40px, 5vw, 80px); align-items: start;
   }
+  .gifting__band-stack { gap: var(--space-40); }
+  .gifting__price { font-size: var(--font-size-56); line-height: 1.05; }
 
   .gifting__bags { padding: var(--space-80) 0; }
   /* Title left, note right on one baseline — the Shop head's arrangement. The

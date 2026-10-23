@@ -118,42 +118,42 @@
           "type": "faq",
           "settings": {
             "question": "What is the minimum order?",
-            "answer": "<p>{min} bags.</p>"
+            "answer": "<p>{min} bags, and they don't all have to be the same model. Mix any of the six to get there.</p>"
           }
         },
         "faq-mix": {
           "type": "faq",
           "settings": {
             "question": "Can we mix models and colors?",
-            "answer": "<p>Yes, subject to stock per color.</p>"
+            "answer": "<p>Yes, as many as you like. Some colors have limited stock, so we'll confirm what's available when we send your quote.</p>"
           }
         },
         "faq-time": {
           "type": "faq",
           "settings": {
             "question": "How long does it take?",
-            "answer": "<p>About 2 weeks from your confirmed order.</p>"
+            "answer": "<p>About 2 weeks from the day you confirm your order. Working to a tighter date? Put it in the form and we'll tell you honestly whether we can make it.</p>"
           }
         },
         "faq-delivery": {
           "type": "faq",
           "settings": {
             "question": "Do you deliver outside Metro Manila?",
-            "answer": "<p>Yes. We deliver nationwide.</p>"
+            "answer": "<p>Yes, we deliver nationwide. Just tell us where the bags need to go.</p>"
           }
         },
         "faq-demo": {
           "type": "faq",
           "settings": {
             "question": "Can we see the bags first?",
-            "answer": "<p>Yes. We can demo them at your office.</p>"
+            "answer": "<p>Of course. We'll bring the bags to your office so your team can see and feel them before you decide. Just ask for a demo in the form below.</p>"
           }
         },
         "faq-logo": {
           "type": "faq",
           "settings": {
             "question": "Can you add our company logo?",
-            "answer": "<p>Tell us in your quote request and we will check what we can do.</p>"
+            "answer": "<p>We'd love to look into it. Mention it in your quote request and we'll check what's possible for your order.</p>"
           }
         }
       },
@@ -182,7 +182,9 @@
       ],
       "settings": {
         "min_order": 10,
-        "eyebrow": "Corporate gifting by SASSi",
+        "intro_heading": "Corporate gifting",
+        "intro_accent": "by SASSi.",
+        "intro_sub": "Work bags your team will carry every day, at one price per bag, with the paperwork your finance team needs.",
         "heading": "Daily work is already brutal. Show your team some love with",
         "heading_accent": "a SASSi gift.",
         "sub": "Premium work bags for your team and clients. Laptop-ready, water-repellent, built for the commute. Bulk orders from {min} bags.",
@@ -205,10 +207,11 @@
         "paper_heading": "Paperwork and payment",
         "faq_heading": "Questions",
         "quote_heading": "Request a quote",
-        "quote_sub": "Tell us your numbers and we will send your quote.",
-        "submit_label": "Request a quote"
+        "quote_sub": "Tell us your numbers and we will send your quote."
       }
     }
   },
-  "order": ["gifting"]
+  "order": [
+    "gifting"
+  ]
 }
