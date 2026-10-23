@@ -1178,7 +1178,6 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
      rows at the top instead. (Feature items stretching is wanted: their side
      rules then line up.) */
   .step-list--row .step-list__item { align-content: start; }
-  .bullet-list--row { flex-direction: row; flex-wrap: wrap; gap: var(--space-8) var(--space-32); }
 }
 
 /* ==========================================================================
@@ -1307,7 +1306,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
    existing pages rather than being invented here:
      - .contact__intro opens it, as on Contact and Affiliate;
      - the photo + copy and the demo are .contact__grid splits (Contact's row);
-     - Why and Quote are 50/50 "heading | body" bands (the Affiliate grid);
+     - Why is the homepage's lifestyle tiles under a heading row;
+     - Quote is a "heading | form" band, 40/60 so the form gets the room;
      - Steps, Pricing, Paperwork and Questions stack the heading over the body
        (.gifting__band-stack), so the page doesn't run on one split throughout.
    Spacing is all from the scale: bands 48/16 on mobile, 80/40 on desktop (the
@@ -1319,6 +1319,7 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
    tone already does it, and after the intro, which draws its own line. */
 .gifting > * + * { border-top: 1px solid var(--color-neutral-grey-35); }
 .gifting > .contact__intro + *,
+.gifting > .gifting__why + *,
 .gifting > .gifting__band--dark,
 .gifting > .gifting__band--dark + *,
 .gifting > .gifting__band--subtle,
@@ -1349,28 +1350,38 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 /* Light-grey band — the same fill as .fill-panel, so the two read as one family. */
 .gifting__band--subtle { background: var(--color-bg-subtle); }
 
-/* Volume pricing. The price is the offer, so it's set at the site's display
-   heading scale — .brand-intro__heading's 40 / 56, 800, -0.98 — the biggest
-   type step short of the hero. Its unit takes the homepage strip's sub
-   (16, white-85). The stack's own gap spaces everything, so the actions row and
-   the note drop their usual top margins here. */
+/* Why SASSi — the homepage lifestyle tiles, full-bleed, under a heading row.
+   On the homepage a mobile tile is 195px wide and shows its title only; here each
+   tile spans the screen and the copy IS the argument, so it stays, in the tile's
+   own mobile type (12px). Only the tile's shape and inset change. */
+.gifting__why { padding-top: var(--space-48); }
+.gifting__why-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.gifting__why .lifestyle-tile { aspect-ratio: 4 / 3; }
+.gifting__why .lifestyle-tile__text { padding: var(--space-16); }
+.gifting__why .lifestyle-tile__text p { display: block; margin-top: 4px; }
+
+/* Volume pricing — compact. The section name is an eyebrow, so the price is the
+   headline, set at the site's display heading scale (.brand-intro__heading's
+   40 / 56, 800, -0.98). Its unit takes the homepage strip's sub (16, white-85).
+   Mobile stacks; desktop puts price | points | button on one row. */
+.gifting__pricing { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-24); }
 .gifting__price {
   font-size: 40px; font-weight: var(--font-weight-800);
   line-height: 1.1; letter-spacing: var(--letter-spacing-neg-0-98);
 }
 .gifting__price-unit { margin-top: var(--space-8); font-size: var(--font-size-16); color: var(--color-white-85); }
-.gifting__pricing .gifting__actions,
 .gifting__pricing .list-note { margin-top: 0; }
 
-/* Questions: one column at the brand-intro copy measure (800px), so a question
-   and its plus icon don't end up 1,300px apart. */
-.gifting__faq { max-width: 800px; }
+/* Questions: one centred column at the brand-intro copy measure (800px), so a
+   question and its plus icon don't end up 1,300px apart. */
+.gifting__faq { max-width: 800px; margin-inline: auto; }
+.gifting__faq .gifting__band-head { text-align: center; }
 
 /* Bags — the Shop page's grid exactly: heading inset to the gutter, cards
    full-bleed, 2 across on mobile. Three across on desktop instead of the shop's
    four, because six bags split 3 + 3; four would strand two on their own row. */
 .gifting__bags { padding: var(--space-48) 0; }
-.gifting__bags-head { padding: 0 var(--space-16) var(--space-24); }
+.gifting__head { padding: 0 var(--space-16) var(--space-24); }
 .gifting__bag-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-24) 12px; padding: 0 var(--space-16);
@@ -1418,16 +1429,35 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
     gap: clamp(40px, 5vw, 80px); align-items: start;
   }
   .gifting__band-stack { gap: var(--space-40); }
+  /* Quote: 40/60 — the form needs the width more than the heading does. */
+  .gifting__band-grid--quote { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+
+  .gifting__why { padding-top: var(--space-80); }
+  .gifting__why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Portrait: tall enough to carry the photo and the copy over it. */
+  .gifting__why .lifestyle-tile { aspect-ratio: 4 / 5; }
+  .gifting__why .lifestyle-tile__text { padding: var(--space-24); }
+
+  /* The pricing band is a single row here, so it takes the next step down in
+     padding (64) — the compactness is the point. Price and points sit on a
+     shared baseline; the note runs the full width underneath. */
+  .gifting__pricing-band { padding-block: var(--space-64); }
+  .gifting__pricing {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end;
+    gap: var(--space-32) clamp(40px, 5vw, 80px);
+  }
+  .gifting__pricing-note { grid-column: 1 / -1; }
+  .gifting__pricing-cta .btn { width: auto; min-width: 240px; }
   .gifting__price { font-size: var(--font-size-56); line-height: 1.05; }
 
   .gifting__bags { padding: var(--space-80) 0; }
   /* Title left, note right on one baseline — the Shop head's arrangement. The
      note keeps the homepage strip's 44ch measure. */
-  .gifting__bags-head {
+  .gifting__head {
     display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-16);
     padding: 0 var(--space-40) var(--space-24);
   }
-  .gifting__bags-head .gifting__band-sub { max-width: 44ch; text-align: right; }
+  .gifting__head .gifting__band-sub { max-width: 44ch; text-align: right; }
   .gifting__bag-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24) var(--space-16); padding: 0; }
   .gifting__footnote { padding: var(--space-8) var(--space-40) 0; }
 }

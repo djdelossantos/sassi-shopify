@@ -93,27 +93,45 @@
     </div>
   </div>
 
+  {%- comment -%} Why SASSi — the argument for the whole page, so it gets the
+    site's most arresting pattern: the homepage lifestyle tiles (photo, scrim,
+    white title + copy), full-bleed and three across. .lifestyle-tile.reveal also
+    picks up the homepage's staggered tile entrance from theme.js. {%- endcomment -%}
   {%- if reasons.size > 0 -%}
-    <div class="gifting__band" data-section-theme="light">
-      <div class="gifting__band-grid">
-        <div class="gifting__band-head reveal">
-          <h2 class="contact__section-title">{{ section.settings.why_heading }}</h2>
-        </div>
-        <div class="feature-list reveal">
-          {%- for block in reasons -%}
-            <div class="feature-list__item" {{ block.shopify_attributes }}>
-              <h3 class="feature-list__title">{{ block.settings.title }}</h3>
-              <p class="feature-list__copy">{{ block.settings.copy | replace: min_token, min }}</p>
+    <div class="gifting__why">
+      <div class="gifting__head reveal" data-section-theme="light">
+        <h2 class="contact__section-title">{{ section.settings.why_heading }}</h2>
+        {%- if section.settings.why_sub != blank -%}
+          <p class="gifting__band-sub">{{ section.settings.why_sub }}</p>
+        {%- endif -%}
+      </div>
+      <div class="gifting__why-grid" data-section-theme="dark">
+        {%- assign why_fallbacks = 'life-utility-2x.png,life-travel-2x.png,life-tech-2x.png' | split: ',' -%}
+        {%- for block in reasons -%}
+          <article class="lifestyle-tile reveal" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.image.alt | escape }}"
+                   width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+            {%- else -%}
+              {%- comment -%} Until a photo is chosen, one of the homepage lifestyle shots —
+                index assigned first: Liquid can't compute inside an array subscript. {%- endcomment -%}
+              {%- assign fb_index = forloop.index0 | modulo: why_fallbacks.size -%}
+              <img src="{{ why_fallbacks[fb_index] | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
+            <span class="lifestyle-tile__scrim" aria-hidden="true"></span>
+            <div class="lifestyle-tile__text">
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.copy | replace: min_token, min }}</p>
             </div>
-          {%- endfor -%}
-        </div>
+          </article>
+        {%- endfor -%}
       </div>
     </div>
   {%- endif -%}
 
   {%- if bags.size > 0 -%}
     <div class="gifting__bags" data-section-theme="light">
-      <div class="gifting__bags-head reveal">
+      <div class="gifting__head reveal">
         <h2 class="contact__section-title">{{ section.settings.bags_heading }}</h2>
         {%- if section.settings.bags_note != blank -%}
           <p class="gifting__band-sub">{{ section.settings.bags_note }}</p>
@@ -192,23 +210,21 @@
     {%- comment -%} The page's one dark band — the homepage affiliate strip's
       treatment (obsidian, grain), led by the price because the price is the offer.
       It sits mid-page, never against the footer, so it reads as a band. {%- endcomment -%}
-    <div class="gifting__band gifting__band--dark" data-section-theme="dark">
+    {%- comment -%} Compact: the section name drops to an eyebrow, so the price
+      itself is the headline. Desktop runs price | points | button in one row,
+      with the note beneath; mobile stacks them. {%- endcomment -%}
+    <div class="gifting__band gifting__band--dark gifting__pricing-band" data-section-theme="dark">
       <span class="noise" aria-hidden="true"></span>
-      <div class="gifting__band-stack gifting__pricing reveal">
-        <div class="gifting__band-head">
-          <h2 class="contact__section-title">{{ section.settings.pricing_heading }}</h2>
-          {%- if section.settings.pricing_sub != blank -%}
-            <p class="gifting__band-sub">{{ section.settings.pricing_sub }}</p>
-          {%- endif -%}
-        </div>
+      <div class="gifting__pricing reveal">
         <div>
+          <h2 class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>{{ section.settings.pricing_heading }}</h2>
           <p class="gifting__price">{{ section.settings.price }}</p>
           {%- if section.settings.price_unit != blank -%}
             <p class="gifting__price-unit">{{ section.settings.price_unit }}</p>
           {%- endif -%}
         </div>
         {%- if section.settings.price_points != blank -%}
-          <ul class="bullet-list bullet-list--row">
+          <ul class="bullet-list">
             {%- assign points = section.settings.price_points | newline_to_br | split: '<br />' -%}
             {%- for point in points -%}
               {%- assign p = point | strip -%}
@@ -216,11 +232,11 @@
             {%- endfor -%}
           </ul>
         {%- endif -%}
-        <div class="gifting__actions gifting__actions--tight">
+        <div class="gifting__pricing-cta">
           {%- render 'button', label: section.settings.quote_label, style: 'light', href: '#quote' -%}
         </div>
         {%- if section.settings.pricing_note != blank -%}
-          <p class="list-note">{{ section.settings.pricing_note }}</p>
+          <p class="list-note gifting__pricing-note">{{ section.settings.pricing_note }}</p>
         {%- endif -%}
       </div>
     </div>
@@ -266,7 +282,7 @@
   {%- endif -%}
 
   <div class="gifting__band" id="quote" data-section-theme="light">
-    <div class="gifting__band-grid">
+    <div class="gifting__band-grid gifting__band-grid--quote">
       <div class="gifting__band-head reveal">
         <h2 class="contact__section-title">{{ section.settings.quote_heading }}</h2>
         {%- if section.settings.quote_sub != blank -%}
@@ -431,6 +447,7 @@
 
     { "type": "header", "content": "Why SASSi" },
     { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why SASSi for gifting" },
+    { "type": "textarea", "id": "why_sub", "label": "Note beside the heading", "default": "Most corporate gifts end up in a drawer. These end up on your team's shoulders." },
 
     { "type": "header", "content": "Bags" },
     { "type": "text", "id": "bags_heading", "label": "Heading", "default": "Six work bags" },
@@ -446,8 +463,7 @@
     { "type": "text", "id": "steps_heading", "label": "Heading", "default": "How to order" },
 
     { "type": "header", "content": "Volume pricing" },
-    { "type": "text", "id": "pricing_heading", "label": "Heading", "default": "Volume pricing" },
-    { "type": "text", "id": "pricing_sub", "label": "Subtext", "default": "One price for all six bags." },
+    { "type": "text", "id": "pricing_heading", "label": "Eyebrow", "info": "Set small above the price, so the price reads as the headline.", "default": "Volume pricing" },
     { "type": "text", "id": "price", "label": "Price", "info": "Leave blank to hide this section.", "default": "PHP 2,990" },
     { "type": "text", "id": "price_unit", "label": "Price unit", "default": "per bag, any model" },
     { "type": "textarea", "id": "price_points", "label": "Points", "info": "One per line.", "default": "Minimum {min} bags\nWholesale price\nMix backpacks and totes in one order" },
@@ -481,7 +497,8 @@
       "name": "Why item",
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Used every day." },
-        { "type": "textarea", "id": "copy", "label": "Copy", "default": "A work bag goes to the office, so your gift gets seen." }
+        { "type": "textarea", "id": "copy", "label": "Copy", "default": "A work bag goes to the office, so your gift gets seen." },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Until one is chosen, a homepage lifestyle shot is used." }
       ]
     },
     {
