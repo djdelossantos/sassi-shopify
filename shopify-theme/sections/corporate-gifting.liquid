@@ -155,7 +155,9 @@
         {%- endfor -%}
       </div>
       {%- if section.settings.bags_footnote != blank -%}
-        <p class="gifting__footnote">{{ section.settings.bags_footnote }}</p>
+        {%- comment -%} Set as a one-point .bullet-list: the red square marker and body grey
+          the pricing points use, so the stock caveat catches the eye without shouting. {%- endcomment -%}
+        <ul class="bullet-list gifting__footnote"><li>{{ section.settings.bags_footnote }}</li></ul>
       {%- endif -%}
     </div>
   {%- endif -%}
