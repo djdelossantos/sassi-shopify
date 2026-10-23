@@ -1,0 +1,214 @@
+{
+  "sections": {
+    "gifting": {
+      "type": "corporate-gifting",
+      "blocks": {
+        "why-1": {
+          "type": "reason",
+          "settings": {
+            "title": "Used every day.",
+            "copy": "A work bag goes to the office, so your gift gets seen."
+          }
+        },
+        "why-2": {
+          "type": "reason",
+          "settings": {
+            "title": "Built for the commute.",
+            "copy": "Water-repellent nylon. Rain lands, rain rolls off. Laptop sleeves from 13 to 16 inches."
+          }
+        },
+        "why-3": {
+          "type": "reason",
+          "settings": {
+            "title": "Easy to order.",
+            "copy": "Ready stock, nationwide delivery, and an invoice your finance team accepts."
+          }
+        },
+        "bag-atlas": {
+          "type": "bag",
+          "settings": {
+            "product": "atlas-backpack",
+            "tagline": "Built for the daily grind.",
+            "spec": "Up to 15-inch laptop"
+          }
+        },
+        "bag-aries": {
+          "type": "bag",
+          "settings": {
+            "product": "aries-slim-laptop-backpack-water-repellent-nylon-minimalist-commuter-bag",
+            "tagline": "Two zips. Zero digging.",
+            "spec": "Up to 15-inch laptop"
+          }
+        },
+        "bag-atreus": {
+          "type": "bag",
+          "settings": {
+            "product": "atreus-backpack",
+            "tagline": "Snap, flip, done.",
+            "spec": "Up to 16-inch laptop"
+          }
+        },
+        "bag-athena": {
+          "type": "bag",
+          "settings": {
+            "product": "athena-handbag",
+            "tagline": "Carries the day.",
+            "spec": "Fits 13-inch laptop"
+          }
+        },
+        "bag-artemis": {
+          "type": "bag",
+          "settings": {
+            "product": "artemis-tote",
+            "tagline": "Room for all of it.",
+            "spec": "Fits 13-inch laptop"
+          }
+        },
+        "bag-apollo": {
+          "type": "bag",
+          "settings": {
+            "product": "apollo-tote",
+            "tagline": "Pack it all in.",
+            "spec": "Up to 16-inch laptop"
+          }
+        },
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what you need",
+            "copy": "Your quantity, models and delivery date."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Get your quote",
+            "copy": "Want to see the bags first? We demo at your office."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Confirm and we deliver",
+            "copy": "50% down to confirm. We deliver by your date, nationwide."
+          }
+        },
+        "paper-1": {
+          "type": "paperwork",
+          "settings": {
+            "title": "BIR-registered sales invoice",
+            "copy": "Issued for every order."
+          }
+        },
+        "paper-2": {
+          "type": "paperwork",
+          "settings": {
+            "title": "VAT-inclusive prices",
+            "copy": "The price on your quote is the price you pay."
+          }
+        },
+        "paper-3": {
+          "type": "paperwork",
+          "settings": {
+            "title": "50% down, 50% on delivery",
+            "copy": "Pay half to confirm your order, and the rest when the bags arrive."
+          }
+        },
+        "faq-min": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the minimum order?",
+            "answer": "<p>{min} bags.</p>"
+          }
+        },
+        "faq-mix": {
+          "type": "faq",
+          "settings": {
+            "question": "Can we mix models and colors?",
+            "answer": "<p>Yes, subject to stock per color.</p>"
+          }
+        },
+        "faq-time": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does it take?",
+            "answer": "<p>About 2 weeks from your confirmed order.</p>"
+          }
+        },
+        "faq-delivery": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you deliver outside Metro Manila?",
+            "answer": "<p>Yes. We deliver nationwide.</p>"
+          }
+        },
+        "faq-demo": {
+          "type": "faq",
+          "settings": {
+            "question": "Can we see the bags first?",
+            "answer": "<p>Yes. We can demo them at your office.</p>"
+          }
+        },
+        "faq-logo": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you add our company logo?",
+            "answer": "<p>Tell us in your quote request and we will check what we can do.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "why-1",
+        "why-2",
+        "why-3",
+        "bag-atlas",
+        "bag-aries",
+        "bag-atreus",
+        "bag-athena",
+        "bag-artemis",
+        "bag-apollo",
+        "step-1",
+        "step-2",
+        "step-3",
+        "paper-1",
+        "paper-2",
+        "paper-3",
+        "faq-min",
+        "faq-mix",
+        "faq-time",
+        "faq-delivery",
+        "faq-demo",
+        "faq-logo"
+      ],
+      "settings": {
+        "min_order": 10,
+        "eyebrow": "Corporate gifting by SASSi",
+        "heading": "Daily work is already brutal. Show your team some love with",
+        "heading_accent": "a SASSi gift.",
+        "sub": "Premium work bags for your team and clients. Laptop-ready, water-repellent, built for the commute. Bulk orders from {min} bags.",
+        "quote_label": "Request a quote",
+        "demo_label": "Book an office demo",
+        "why_heading": "Why SASSi for gifting",
+        "bags_heading": "Six work bags",
+        "bags_note": "Backpacks for the commuters. Totes for the RTO crowd. Mix both in one order.",
+        "bags_footnote": "Stock per color is limited. We confirm colors with your quote.",
+        "demo_heading": "Want to experience SASSi before placing an order?",
+        "demo_copy": "We bring SASSi to you to experience first-hand, then you decide.",
+        "steps_heading": "How to order",
+        "pricing_heading": "Volume pricing",
+        "pricing_sub": "One price for all six bags.",
+        "price": "PHP 2,990",
+        "price_unit": "per bag, any model",
+        "price_points": "Minimum {min} bags\nWholesale price\nMix backpacks and totes in one order",
+        "pricing_note": "Retail price up to PHP 3,990. Prices are VAT-inclusive.",
+        "paper_eyebrow": "For your finance team",
+        "paper_heading": "Paperwork and payment",
+        "faq_heading": "Questions",
+        "quote_heading": "Request a quote",
+        "quote_sub": "Tell us your numbers and we will send your quote.",
+        "submit_label": "Request a quote"
+      }
+    }
+  },
+  "order": ["gifting"]
+}

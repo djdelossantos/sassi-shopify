@@ -1,6 +1,13 @@
 {%- comment -%}
   Product card — image, title, then price left / swatch dots right.
   Params: product (Shopify product), color (optional colour name, e.g. "Black").
+  Optional overrides, for cards that aren't selling at the retail price (e.g.
+  Corporate Gifting, where one volume price covers every model):
+    title   — replaces product.title
+    image   — an image object that replaces the product/colour photo
+    tagline — a secondary line under the title
+    meta    — replaces the price in the info row (a spec, say)
+  Leave them out and the card is exactly the standard product card.
 
   With a colour, the card shows that colour's photo and links to that colour's
   variant, so the product page opens with only its photos. The photo is picked
@@ -48,12 +55,17 @@
       endif
     endif
   endif
+
+  if image != blank
+    assign card_image = image
+  endif
+  assign card_title = title | default: product.title
 -%}
 <a class="product-card reveal" href="{{ card_url }}">
   <div class="product-card__image">
     {%- if card_image -%}
       <img src="{{ card_image | image_url: width: 720 }}"
-           alt="{{ card_image.alt | default: product.title | escape }}"
+           alt="{{ card_image.alt | default: card_title | escape }}"
            width="{{ card_image.width }}" height="{{ card_image.height }}"
            loading="lazy">
     {%- else -%}
@@ -61,9 +73,16 @@
     {%- endif -%}
   </div>
   <div class="product-card__meta">
-    <p class="product-card__title">{{ product.title }}</p>
+    <p class="product-card__title">{{ card_title }}</p>
+    {%- if tagline != blank -%}
+      <p class="product-card__note">{{ tagline }}</p>
+    {%- endif -%}
     <div class="product-card__info">
-      <p class="product-card__price">{{ product.price | money }}</p>
+      {%- if meta != blank -%}
+        <p class="product-card__note">{{ meta }}</p>
+      {%- else -%}
+        <p class="product-card__price">{{ product.price | money }}</p>
+      {%- endif -%}
       {%- if color_option -%}
         <span class="product-card__swatches">
           {%- for v in color_option.values -%}

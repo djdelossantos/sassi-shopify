@@ -1,0 +1,503 @@
+{%- comment -%}
+  Corporate Gifting page — a B2B sales page that ends in a quote request.
+
+  Built entirely from patterns the theme already has; nothing here is a new
+  visual idea. Top to bottom:
+    hero      .contact__grid split (copy | photo) — the Contact/brand-intro 50/50
+    bands     a 50/50 "heading | body" row, reusing the Affiliate grid's ratio
+              and gap; the bodies are the shared content components
+              (.feature-list, .step-list, .fill-panel, .bullet-list, .accordion)
+    bags      the shop grid of .product-card, three across instead of four
+    demo      .contact__grid split again (photo | copy)
+    form      a native Shopify contact form in the Contact form's markup
+
+  One section rather than several, for two reasons:
+   - the form's "Models of interest" checkboxes are built from the bag blocks,
+     so adding or removing a bag updates the form too;
+   - the minimum order lives in ONE setting. Any copy containing {min} is filled
+     from it, so the number can't drift between the hero, the pricing panel, the
+     FAQ and the form the way the affiliate rate once did.
+
+  Content blocks are filtered by type rather than rendered in raw block_order,
+  so reordering in the editor can't interleave a FAQ row into the steps. Same
+  pattern as sections/contact.liquid and sections/affiliate-page.liquid.
+
+  The form is the native `contact` form, deliberately not an app block: an app
+  block forces a hard navigation (see UNSWAPPABLE_EMBEDS in theme.js) and renders
+  in a shadow root our stylesheet can't reach. Submissions arrive by email at the
+  store's sender address, each field labelled.
+{%- endcomment -%}
+
+{%- comment -%} The min token is assigned in the liquid tag below and used by
+  name everywhere else. It can't be written as a string literal inside an output
+  tag: Shopify's lexer ends an output tag at the first closing brace it meets, so
+  the literal would cut the tag in half. Theme check doesn't catch this; the
+  storefront does. {%- endcomment -%}
+{%- liquid
+  assign min_token = '{min}'
+  assign min = section.settings.min_order | default: 10 | append: ''
+  assign reasons = section.blocks | where: 'type', 'reason'
+  assign bags = section.blocks | where: 'type', 'bag'
+  assign steps = section.blocks | where: 'type', 'step'
+  assign papers = section.blocks | where: 'type', 'paperwork'
+  assign faqs = section.blocks | where: 'type', 'faq'
+-%}
+
+<section class="gifting" data-section="gifting">
+
+  {%- comment -%} Hero. Copy comes first in the DOM, so on mobile the headline
+    leads and the photo follows; on desktop that puts copy left, photo right. {%- endcomment -%}
+  <div class="contact__grid gifting__hero">
+    <div class="contact__content gifting__hero-content" data-section-theme="light">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="contact__heading">
+        {{ section.settings.heading }}
+        {%- if section.settings.heading_accent != blank %} <span class="text-brand">{{ section.settings.heading_accent | replace: ' ', '&nbsp;' }}</span>{% endif -%}
+      </h1>
+      {%- if section.settings.sub != blank -%}
+        <p class="contact__sub">{{ section.settings.sub | replace: min_token, min }}</p>
+      {%- endif -%}
+      <div class="gifting__actions">
+        {%- render 'button', label: section.settings.quote_label, style: 'dark', href: '#quote' -%}
+        {%- if section.settings.demo_label != blank -%}
+          {%- render 'button', label: section.settings.demo_label, style: 'outline', href: '#quote', attrs: 'data-check="GiftingDemo"' -%}
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="contact__media" data-section-theme="dark">
+      {%- if section.settings.hero_image != blank -%}
+        <img src="{{ section.settings.hero_image | image_url: width: 1600 }}" alt="{{ section.settings.hero_image.alt | escape }}"
+             width="{{ section.settings.hero_image.width }}" height="{{ section.settings.hero_image.height }}" fetchpriority="high">
+      {%- else -%}
+        {%- comment -%} Until a photo is chosen: Atreus opened up, lining showing —
+          the shot the client's brief describes for this slot. {%- endcomment -%}
+        <img src="{{ 'product-atreus-inside-2x.png' | asset_url }}" alt="A SASSi backpack open, its orange lining visible" fetchpriority="high">
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if reasons.size > 0 -%}
+    <div class="gifting__band" data-section-theme="light">
+      <div class="gifting__band-grid">
+        <div class="gifting__band-head reveal">
+          <h2 class="contact__section-title">{{ section.settings.why_heading }}</h2>
+        </div>
+        <div class="feature-list reveal">
+          {%- for block in reasons -%}
+            <div class="feature-list__item" {{ block.shopify_attributes }}>
+              <h3 class="feature-list__title">{{ block.settings.title }}</h3>
+              <p class="feature-list__copy">{{ block.settings.copy | replace: min_token, min }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if bags.size > 0 -%}
+    <div class="gifting__bags" data-section-theme="light">
+      <div class="gifting__bags-head reveal">
+        <h2 class="contact__section-title">{{ section.settings.bags_heading }}</h2>
+        {%- if section.settings.bags_note != blank -%}
+          <p class="gifting__band-sub">{{ section.settings.bags_note }}</p>
+        {%- endif -%}
+      </div>
+      <div class="gifting__bag-grid">
+        {%- for block in bags -%}
+          {%- if block.settings.product != blank -%}
+            <div {{ block.shopify_attributes }}>
+              {%- render 'product-card',
+                product: block.settings.product,
+                title: block.settings.title,
+                image: block.settings.image,
+                tagline: block.settings.tagline,
+                meta: block.settings.spec
+              -%}
+            </div>
+          {%- elsif request.design_mode -%}
+            <p class="gifting__editor-hint" {{ block.shopify_attributes }}>Choose a product for this bag.</p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.bags_footnote != blank -%}
+        <p class="gifting__footnote">{{ section.settings.bags_footnote }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.demo_heading != blank -%}
+    <div class="contact__grid gifting__demo">
+      <div class="contact__media" data-section-theme="dark">
+        {%- if section.settings.demo_image != blank -%}
+          <img src="{{ section.settings.demo_image | image_url: width: 1600 }}" alt="{{ section.settings.demo_image.alt | escape }}"
+               width="{{ section.settings.demo_image.width }}" height="{{ section.settings.demo_image.height }}" loading="lazy">
+        {%- else -%}
+          {%- comment -%} Until a photo is chosen: a team round a meeting table with a tote. {%- endcomment -%}
+          <img src="{{ 'life-work-2x.png' | asset_url }}" alt="A team looking over a SASSi tote at a meeting table" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div class="contact__content" data-section-theme="light">
+        <div class="reveal">
+          <h2 class="contact__section-title">{{ section.settings.demo_heading }}</h2>
+          {%- if section.settings.demo_copy != blank -%}
+            <p class="gifting__band-sub">{{ section.settings.demo_copy }}</p>
+          {%- endif -%}
+          {%- if section.settings.demo_label != blank -%}
+            <div class="gifting__actions">
+              {%- render 'button', label: section.settings.demo_label, style: 'outline', href: '#quote', attrs: 'data-check="GiftingDemo"' -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if steps.size > 0 -%}
+    <div class="gifting__band" data-section-theme="light">
+      <div class="gifting__band-grid">
+        <div class="gifting__band-head reveal">
+          <h2 class="contact__section-title">{{ section.settings.steps_heading }}</h2>
+        </div>
+        <ol class="step-list reveal">
+          {%- for block in steps -%}
+            <li class="step-list__item" {{ block.shopify_attributes }}>
+              <span class="step-list__num" aria-hidden="true">{{ forloop.index }}</span>
+              <h3 class="step-list__title">{{ block.settings.title }}</h3>
+              <p class="step-list__copy">{{ block.settings.copy | replace: min_token, min }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.price != blank -%}
+    <div class="gifting__band" data-section-theme="light">
+      <div class="gifting__band-grid">
+        <div class="gifting__band-head reveal">
+          <h2 class="contact__section-title">{{ section.settings.pricing_heading }}</h2>
+          {%- if section.settings.pricing_sub != blank -%}
+            <p class="gifting__band-sub">{{ section.settings.pricing_sub }}</p>
+          {%- endif -%}
+        </div>
+        <div class="fill-panel reveal">
+          <p class="fill-panel__title">{{ section.settings.price }}</p>
+          {%- if section.settings.price_unit != blank -%}
+            <p class="fill-panel__sub">{{ section.settings.price_unit }}</p>
+          {%- endif -%}
+          {%- if section.settings.price_points != blank -%}
+            <ul class="bullet-list gifting__price-points">
+              {%- assign points = section.settings.price_points | newline_to_br | split: '<br />' -%}
+              {%- for point in points -%}
+                {%- assign p = point | strip -%}
+                {%- if p != blank -%}<li>{{ p | replace: min_token, min }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if section.settings.pricing_note != blank -%}
+            <p class="list-note">{{ section.settings.pricing_note }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if papers.size > 0 -%}
+    {%- comment -%} The page's one dark band — the homepage affiliate strip's
+      treatment (obsidian, grain, red-rule eyebrow). It sits between light bands,
+      never against the footer, so it reads as a band rather than merging into it. {%- endcomment -%}
+    <div class="gifting__band gifting__band--dark" data-section-theme="dark">
+      <span class="noise" aria-hidden="true"></span>
+      <div class="gifting__band-grid">
+        <div class="gifting__band-head reveal">
+          {%- if section.settings.paper_eyebrow != blank -%}
+            <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>{{ section.settings.paper_eyebrow }}</p>
+          {%- endif -%}
+          <h2 class="contact__section-title">{{ section.settings.paper_heading }}</h2>
+        </div>
+        <div class="feature-list reveal">
+          {%- for block in papers -%}
+            <div class="feature-list__item" {{ block.shopify_attributes }}>
+              <h3 class="feature-list__title">{{ block.settings.title }}</h3>
+              <p class="feature-list__copy">{{ block.settings.copy }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if faqs.size > 0 -%}
+    <div class="gifting__band" data-section-theme="light">
+      <div class="gifting__band-grid">
+        <div class="gifting__band-head reveal">
+          <h2 class="contact__section-title">{{ section.settings.faq_heading }}</h2>
+        </div>
+        <div class="reveal">
+          {%- for block in faqs -%}
+            <details class="accordion" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question }} {% render 'icon', name: 'plus' %}</summary>
+              <div class="accordion__body rte">{{ block.settings.answer | replace: min_token, min }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="gifting__band" id="quote" data-section-theme="light">
+    <div class="gifting__band-grid">
+      <div class="gifting__band-head reveal">
+        <h2 class="contact__section-title">{{ section.settings.quote_heading }}</h2>
+        {%- if section.settings.quote_sub != blank -%}
+          <p class="gifting__band-sub">{{ section.settings.quote_sub }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} No `id:` on purpose. Shopify posts this to /contact#contact_form
+        and the browser carries that fragment through the redirect back here, so
+        after submitting, the page lands on the form and its success/error banner —
+        not at the top, a long scroll above it. That only works while the form keeps
+        Shopify's default id, contact_form. {%- endcomment -%}
+      {%- form 'contact', class: 'contact__form' -%}
+        <input type="hidden" name="contact[Form]" value="Corporate gifting quote">
+
+        {%- comment -%} Banners above the fields, as on Contact, so the form stays
+          usable after a send rather than vanishing. {%- endcomment -%}
+        {%- if form.posted_successfully? -%}
+          <div class="contact__success" role="status" data-dismissible>
+            <p>{{ section.settings.success_message }}</p>
+            <button type="button" class="contact__success-close" data-dismiss aria-label="Dismiss">
+              {% render 'icon', name: 'close' %}
+            </button>
+          </div>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="contact__errors" role="alert">
+            <p>{{ section.settings.error_message }}</p>
+            <ul>
+              {%- for field in form.errors -%}
+                <li>{{ form.errors.messages[field] }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Placeholder-as-label, the site's form rule (Contact, Affiliate,
+          footer). Each <label> stays in the markup, visually hidden, so screen readers
+          and click-to-focus keep working once the placeholder disappears. {%- endcomment -%}
+        <div class="contact__row">
+          <div class="contact__field">
+            <label class="visually-hidden" for="GiftingName">{{ section.settings.ph_name }}</label>
+            <input class="field" type="text" id="GiftingName" name="contact[name]" autocomplete="name"
+                   placeholder="{{ section.settings.ph_name }}"
+                   value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required>
+          </div>
+          <div class="contact__field">
+            <label class="visually-hidden" for="GiftingCompany">{{ section.settings.ph_company }}</label>
+            <input class="field" type="text" id="GiftingCompany" name="contact[Company]" autocomplete="organization"
+                   placeholder="{{ section.settings.ph_company }}" required>
+          </div>
+        </div>
+
+        <div class="contact__row">
+          <div class="contact__field">
+            <label class="visually-hidden" for="GiftingEmail">{{ section.settings.ph_email }}</label>
+            <input class="field" type="email" id="GiftingEmail" name="contact[email]" autocomplete="email"
+                   spellcheck="false" autocapitalize="off"
+                   placeholder="{{ section.settings.ph_email }}"
+                   value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required>
+          </div>
+          <div class="contact__field">
+            <label class="visually-hidden" for="GiftingRole">{{ section.settings.ph_role }}</label>
+            <input class="field" type="text" id="GiftingRole" name="contact[Role]" autocomplete="organization-title"
+                   placeholder="{{ section.settings.ph_role }}">
+          </div>
+        </div>
+
+        <div class="contact__row">
+          <div class="contact__field">
+            <label class="visually-hidden" for="GiftingMobile">{{ section.settings.ph_mobile }}</label>
+            <input class="field" type="tel" id="GiftingMobile" name="contact[Mobile]" autocomplete="tel"
+                   placeholder="{{ section.settings.ph_mobile }}">
+          </div>
+          <div class="contact__field">
+            <label class="visually-hidden" for="GiftingBags">{{ section.settings.ph_bags | replace: min_token, min }}</label>
+            <input class="field" type="number" id="GiftingBags" name="contact[Number of bags]"
+                   min="{{ min }}" step="1" inputmode="numeric"
+                   placeholder="{{ section.settings.ph_bags | replace: min_token, min }}" required>
+          </div>
+        </div>
+
+        {%- comment -%} Free text, not type="date": a date input shows its own
+          "mm/dd/yyyy" mask instead of a placeholder, so it can't follow the
+          placeholder-as-label rule — and buyers tend to answer this loosely
+          ("before 15 Dec", "end of the quarter") anyway. {%- endcomment -%}
+        <div class="contact__field">
+          <label class="visually-hidden" for="GiftingDate">{{ section.settings.ph_date }}</label>
+          <input class="field" type="text" id="GiftingDate" name="contact[Delivery date needed]"
+                 placeholder="{{ section.settings.ph_date }}">
+        </div>
+
+        {%- comment -%} Grouped controls need a visible question — there's no
+          placeholder on a checkbox — so each group carries one, set as the
+          accordion's question style (14/600). Built from the bag blocks above. {%- endcomment -%}
+        {%- if bags.size > 0 -%}
+          <div class="gifting__group" role="group" aria-labelledby="GiftingModelsLabel">
+            <p class="gifting__group-label" id="GiftingModelsLabel">{{ section.settings.models_label }}</p>
+            <div class="gifting__choices">
+              {%- for block in bags -%}
+                {%- if block.settings.product != blank -%}
+                  {%- assign bag_title = block.settings.title | default: block.settings.product.title -%}
+                  <label class="choice">
+                    <input type="checkbox" name="contact[Model: {{ bag_title | escape }}]" value="Yes">
+                    <span>{{ bag_title }}</span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="gifting__group" role="radiogroup" aria-labelledby="GiftingLogoLabel">
+          <p class="gifting__group-label" id="GiftingLogoLabel">{{ section.settings.logo_label }}</p>
+          <div class="gifting__choices gifting__choices--inline">
+            <label class="choice"><input type="radio" name="contact[Logo]" value="Yes"><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="contact[Logo]" value="No"><span>No</span></label>
+            <label class="choice"><input type="radio" name="contact[Logo]" value="Not sure"><span>Not sure</span></label>
+          </div>
+        </div>
+
+        {%- comment -%} Pre-ticked by the "Book an office demo" buttons (data-check),
+          so a demo request arrives marked as one rather than as a plain quote. {%- endcomment -%}
+        {%- if section.settings.demo_option != blank -%}
+          <label class="choice">
+            <input type="checkbox" id="GiftingDemo" name="contact[Office demo]" value="Yes, please">
+            <span>{{ section.settings.demo_option }}</span>
+          </label>
+        {%- endif -%}
+
+        <button type="submit" class="btn btn--dark contact__submit">
+          <span class="btn__label">{{ section.settings.submit_label }}</span>
+          <span class="btn__icon">{% render 'icon', name: 'arrow-up-right' %}</span>
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Corporate gifting",
+  "settings": [
+    { "type": "header", "content": "Order rules", "info": "Write {min} in any text on this page and it's filled from this number, so the minimum can't fall out of step between sections." },
+    { "type": "number", "id": "min_order", "label": "Minimum order (bags)", "default": 10 },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Corporate gifting by SASSi" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Daily work is already brutal. Show your team some love with" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent (red, kept on one line)", "default": "a SASSi gift." },
+    { "type": "textarea", "id": "sub", "label": "Subtext", "default": "Premium work bags for your team and clients. Laptop-ready, water-repellent, built for the commute. Bulk orders from {min} bags." },
+    { "type": "text", "id": "quote_label", "label": "Quote button label", "default": "Request a quote" },
+    { "type": "text", "id": "demo_label", "label": "Demo button label", "info": "Shown in the hero and the demo section. Both buttons go to the form and tick its demo option.", "default": "Book an office demo" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image", "info": "Until one is chosen, the Atreus open-lining shot is used." },
+
+    { "type": "header", "content": "Why SASSi" },
+    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why SASSi for gifting" },
+
+    { "type": "header", "content": "Bags" },
+    { "type": "text", "id": "bags_heading", "label": "Heading", "default": "Six work bags" },
+    { "type": "textarea", "id": "bags_note", "label": "Note beside the heading", "default": "Backpacks for the commuters. Totes for the RTO crowd. Mix both in one order." },
+    { "type": "textarea", "id": "bags_footnote", "label": "Footnote", "default": "Stock per color is limited. We confirm colors with your quote." },
+
+    { "type": "header", "content": "Office demo" },
+    { "type": "text", "id": "demo_heading", "label": "Heading", "info": "Leave blank to hide this section.", "default": "Want to experience SASSi before placing an order?" },
+    { "type": "textarea", "id": "demo_copy", "label": "Copy", "default": "We bring SASSi to you to experience first-hand, then you decide." },
+    { "type": "image_picker", "id": "demo_image", "label": "Image", "info": "Until one is chosen, the team-at-a-meeting-table shot is used." },
+
+    { "type": "header", "content": "How to order" },
+    { "type": "text", "id": "steps_heading", "label": "Heading", "default": "How to order" },
+
+    { "type": "header", "content": "Volume pricing" },
+    { "type": "text", "id": "pricing_heading", "label": "Heading", "default": "Volume pricing" },
+    { "type": "text", "id": "pricing_sub", "label": "Subtext", "default": "One price for all six bags." },
+    { "type": "text", "id": "price", "label": "Price", "info": "Leave blank to hide this section.", "default": "PHP 2,990" },
+    { "type": "text", "id": "price_unit", "label": "Price unit", "default": "per bag, any model" },
+    { "type": "textarea", "id": "price_points", "label": "Points", "info": "One per line.", "default": "Minimum {min} bags\nWholesale price\nMix backpacks and totes in one order" },
+    { "type": "textarea", "id": "pricing_note", "label": "Note", "default": "Retail price up to PHP 3,990. Prices are VAT-inclusive." },
+
+    { "type": "header", "content": "Paperwork and payment" },
+    { "type": "text", "id": "paper_eyebrow", "label": "Eyebrow", "default": "For your finance team" },
+    { "type": "text", "id": "paper_heading", "label": "Heading", "default": "Paperwork and payment" },
+
+    { "type": "header", "content": "Questions" },
+    { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Questions" },
+
+    { "type": "header", "content": "Quote form" },
+    { "type": "text", "id": "quote_heading", "label": "Heading", "default": "Request a quote" },
+    { "type": "textarea", "id": "quote_sub", "label": "Subtext", "default": "Tell us your numbers and we will send your quote." },
+    { "type": "text", "id": "ph_name", "label": "Name placeholder", "default": "Name" },
+    { "type": "text", "id": "ph_company", "label": "Company placeholder", "default": "Company" },
+    { "type": "text", "id": "ph_email", "label": "Email placeholder", "default": "Work email" },
+    { "type": "text", "id": "ph_role", "label": "Role placeholder", "default": "Role (optional)" },
+    { "type": "text", "id": "ph_mobile", "label": "Mobile placeholder", "default": "Mobile (optional)" },
+    { "type": "text", "id": "ph_bags", "label": "Number of bags placeholder", "default": "Number of bags (min. {min})" },
+    { "type": "text", "id": "ph_date", "label": "Delivery date placeholder", "default": "Delivery date needed (optional)" },
+    { "type": "text", "id": "models_label", "label": "Models question", "default": "Models of interest" },
+    { "type": "text", "id": "logo_label", "label": "Logo question", "default": "Interested in adding your logo?" },
+    { "type": "text", "id": "demo_option", "label": "Demo checkbox label", "info": "Leave blank to hide it.", "default": "We'd like an office demo first" },
+    { "type": "text", "id": "submit_label", "label": "Submit button label", "default": "Request a quote" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks — your request is in. We'll send your quote shortly." },
+    { "type": "text", "id": "error_message", "label": "Error message", "default": "Please check the fields below and try again." }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Why item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Used every day." },
+        { "type": "textarea", "id": "copy", "label": "Copy", "default": "A work bag goes to the office, so your gift gets seen." }
+      ]
+    },
+    {
+      "type": "bag",
+      "name": "Bag",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Photo, link and colour dots come from the product." },
+        { "type": "text", "id": "title", "label": "Name override", "info": "Optional. Defaults to the product's title." },
+        { "type": "text", "id": "tagline", "label": "Tagline", "default": "Built for the daily grind." },
+        { "type": "text", "id": "spec", "label": "Spec", "default": "Up to 15-inch laptop" },
+        { "type": "image_picker", "id": "image", "label": "Image override", "info": "Optional. Defaults to the product's main photo." }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Get your quote" },
+        { "type": "textarea", "id": "copy", "label": "Copy", "default": "Want to see the bags first? We demo at your office." }
+      ]
+    },
+    {
+      "type": "paperwork",
+      "name": "Paperwork item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "VAT-inclusive prices" },
+        { "type": "textarea", "id": "copy", "label": "Copy", "default": "The price on your quote is the price you pay." }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ row",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What is the minimum order?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>{min} bags.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Corporate gifting" }]
+}
+{% endschema %}

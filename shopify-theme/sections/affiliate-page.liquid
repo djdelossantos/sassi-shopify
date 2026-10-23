@@ -36,12 +36,12 @@
 
       {%- comment -%} First in the DOM on purpose — see the note above. {%- endcomment -%}
       <div class="affiliate-page__form-col">
-        <div class="affiliate-page__form-card reveal" id="apply">
+        <div class="fill-panel reveal" id="apply">
           {%- if section.settings.form_heading != blank -%}
-            <h2 class="affiliate-page__form-title">{{ section.settings.form_heading }}</h2>
+            <h2 class="fill-panel__title">{{ section.settings.form_heading }}</h2>
           {%- endif -%}
           {%- if section.settings.form_sub != blank -%}
-            <p class="affiliate-page__form-sub">{{ section.settings.form_sub }}</p>
+            <p class="fill-panel__sub">{{ section.settings.form_sub }}</p>
           {%- endif -%}
 
           <div class="affiliate-page__slot">
@@ -77,12 +77,12 @@
         {%- if steps.size > 0 -%}
           <div class="affiliate-page__block reveal">
             <h2 class="affiliate-page__title">{{ section.settings.steps_heading }}</h2>
-            <ol class="affiliate-steps">
+            <ol class="step-list">
               {%- for block in steps -%}
-                <li class="affiliate-step" {{ block.shopify_attributes }}>
-                  <span class="affiliate-step__num" aria-hidden="true">{{ forloop.index }}</span>
-                  <h3 class="affiliate-step__title">{{ block.settings.title }}</h3>
-                  <p class="affiliate-step__copy">{{ block.settings.copy }}</p>
+                <li class="step-list__item" {{ block.shopify_attributes }}>
+                  <span class="step-list__num" aria-hidden="true">{{ forloop.index }}</span>
+                  <h3 class="step-list__title">{{ block.settings.title }}</h3>
+                  <p class="step-list__copy">{{ block.settings.copy }}</p>
                 </li>
               {%- endfor -%}
             </ol>
@@ -93,13 +93,13 @@
         {%- if reqs.size > 0 -%}
           <div class="affiliate-page__block reveal">
             <h2 class="affiliate-page__title">{{ section.settings.reqs_heading }}</h2>
-            <ul class="affiliate-reqs">
+            <ul class="bullet-list">
               {%- for block in reqs -%}
                 <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
               {%- endfor -%}
             </ul>
             {%- if section.settings.reqs_note != blank -%}
-              <p class="affiliate-note">{{ section.settings.reqs_note }}</p>
+              <p class="list-note">{{ section.settings.reqs_note }}</p>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -108,11 +108,11 @@
         {%- if channels.size > 0 -%}
           <div class="affiliate-page__block reveal">
             <h2 class="affiliate-page__title">{{ section.settings.channels_heading }}</h2>
-            <div class="affiliate-channels">
+            <div class="feature-list">
               {%- for block in channels -%}
-                <div class="affiliate-channel" {{ block.shopify_attributes }}>
-                  <h3 class="affiliate-channel__name">{{ block.settings.name }}</h3>
-                  <p class="affiliate-channel__note">{{ block.settings.note }}</p>
+                <div class="feature-list__item" {{ block.shopify_attributes }}>
+                  <h3 class="feature-list__title">{{ block.settings.name }}</h3>
+                  <p class="feature-list__copy">{{ block.settings.note }}</p>
                 </div>
               {%- endfor -%}
             </div>

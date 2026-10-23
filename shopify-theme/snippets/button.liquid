@@ -1,7 +1,8 @@
 {%- comment -%}
   SASSi Button — mirrors Figma component 391:266.
   Params: label (string), style ("dark" | "light" | "outline"), href (string, optional),
-          extra_class (string, optional)
+          extra_class (string, optional), attrs (string, optional — extra raw
+          attributes, e.g. 'data-check="Id"'; pass only trusted, theme-authored values)
 {%- endcomment -%}
 {%- liquid
   assign tag = 'button'
@@ -9,7 +10,7 @@
     assign tag = 'a'
   endif
 -%}
-<{{ tag }}{% if href != blank %} href="{{ href }}"{% endif %} class="btn btn--{{ style | default: 'dark' }} {{ extra_class }}">
+<{{ tag }}{% if href != blank %} href="{{ href }}"{% endif %} class="btn btn--{{ style | default: 'dark' }} {{ extra_class }}"{% if attrs != blank %} {{ attrs }}{% endif %}>
   <span class="btn__label">{{ label }}</span>
   <span class="btn__icon">{% render 'icon', name: 'arrow-up-right' %}</span>
 </{{ tag }}>

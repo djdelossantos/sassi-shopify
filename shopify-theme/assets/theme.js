@@ -1405,6 +1405,36 @@
     update();
   }
 
+  // Same-page anchor links (Corporate Gifting's "Request a quote" → #quote).
+  // Bound once on the document, so it survives page swaps. With Lenis running,
+  // the jump eases through it like every other scroll on the site rather than
+  // snapping; without it (reduced motion) the browser's own jump is left alone.
+  // Focus follows the scroll, as a native anchor jump would move it, so keyboard
+  // users carry on tabbing from the target. A link with data-check="<id>" also
+  // ticks that checkbox on the way — "Book an office demo" lands on the quote
+  // form already marked as a demo request.
+  var inPageLinksBound = false;
+  function initInPageLinks() {
+    if (inPageLinksBound) { return; }
+    inPageLinksBound = true;
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) { return; }
+      var id = a.getAttribute("href").slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target) { return; }
+      var boxId = a.getAttribute("data-check");
+      var box = boxId ? document.getElementById(boxId) : null;
+      if (box && box.type === "checkbox") { box.checked = true; }
+      if (!lenis) { return; } // native jump
+      e.preventDefault();
+      lenis.scrollTo(target, { duration: 1.2 });
+      if (!target.hasAttribute("tabindex")) { target.setAttribute("tabindex", "-1"); }
+      target.focus({ preventScroll: true });
+    });
+  }
+
   function initFeatures() {
     initQty();
     initGallery();
@@ -1420,6 +1450,7 @@
     initPdpDescriptionDefault();
     initAccordions();
     initBackToTop();
+    initInPageLinks();
     initNewsletter();
     initCartDrawer();
     initPdpScroll();

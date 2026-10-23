@@ -112,6 +112,19 @@ textarea.field { height: auto; padding: var(--space-16); line-height: 1.6; resiz
   box-shadow: inset 0 0 0 1px var(--field-border-focus);
 }
 
+/* Checkboxes and radios stay native: the design has no custom control, and
+   drawing one would be inventing a component. accent-color is the single line
+   that takes them off the OS blue and onto obsidian — the shop filters' native
+   checkboxes pick it up too, which they were always meant to. */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-obsidian-black-100); }
+/* A labelled control row — the shop filter values' shape (.shop__filter-value):
+   control, 8px gap, 14px label. */
+.choice {
+  display: flex; align-items: center; gap: var(--space-8);
+  font-size: var(--font-size-14); color: var(--field-color); cursor: pointer;
+}
+.choice input { flex: none; margin: 0; }
+
 /* ---- Header ----
    Mobile (Figma 390x60): solid obsidian bar, content always white.
    Desktop: transparent overlay with a subtle #12100E 50%→0% scrim; content
@@ -485,8 +498,14 @@ html.has-gsap .affiliate__rule { transform: scaleX(0); }
   font-size: var(--font-size-14); line-height: 1.4;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.product-card__info { display: flex; align-items: center; justify-content: space-between; }
-.product-card__price { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+/* gap so a longer left-hand line (a .product-card__note in place of the price)
+   can't run into the swatches; a price is short enough that it never noticed. */
+.product-card__info { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+/* __note is the card's secondary line when it isn't a price (a tagline, a spec)
+   — same type step as the price, so the card keeps exactly two text sizes. */
+.product-card__price,
+.product-card__note { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+.product-card__note { line-height: 1.4; }
 .product-card__swatches { display: inline-flex; gap: 6px; align-items: center; }
 /* matches the Figma Color Swatch component (16x16) */
 .dot { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
@@ -817,7 +836,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .product-card__image { aspect-ratio: 316 / 340; }
   .product-card__meta { padding: 0 var(--space-16); }
   .product-card__title { font-size: var(--font-size-18); }
-  .product-card__price { font-size: var(--font-size-14); }
+  .product-card__price,
+  .product-card__note { font-size: var(--font-size-14); }
 
   /* full viewport; top block / closer / copyright distribute down the page.
      min-height (not height) so wide viewports — where the closer line's
@@ -1060,6 +1080,84 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 .page__body { padding: var(--space-40) var(--space-16) var(--space-48); }
 
 /* ==========================================================================
+   Shared content components — used by more than one content page (Affiliate,
+   Corporate Gifting). Promoted out of the Affiliate block under neutral names
+   so a second page can reuse them without wearing another page's name. The
+   values are exactly what Affiliate shipped with; only the names moved.
+   ========================================================================== */
+
+/* Eyebrow — the homepage dark strip's treatment (.affiliate__eyebrow): a 40x2
+   brand-red rule beside a 12px tracked uppercase label. That strip keeps its own
+   classes because theme.js animates their parts; this is the static version.
+   The label follows its section: secondary grey on light, white-85 on dark. */
+.eyebrow {
+  display: flex; align-items: center; gap: var(--space-16);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-12); font-weight: var(--font-weight-700);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+[data-section-theme="dark"] .eyebrow { color: var(--color-white-85); }
+.eyebrow__rule { display: inline-block; flex: none; width: 40px; height: 2px; background: var(--color-bg-brand); }
+
+/* Filled panel — a subtle fill rather than a border. Fields and lists inside
+   it already carry their own lines, and a box around boxes competes; the fill
+   is what separates it. */
+.fill-panel { background: var(--color-bg-subtle); padding: var(--space-24) var(--space-16); }
+.fill-panel__title {
+  font-size: var(--font-size-24); font-weight: var(--font-weight-800);
+  letter-spacing: var(--letter-spacing-neg-0-3);
+}
+.fill-panel__sub {
+  margin-top: var(--space-8);
+  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary);
+}
+
+/* Numbered steps — brand-red numerals, item title over body copy. */
+.step-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-24); }
+.step-list__item { display: grid; grid-template-columns: 20px 1fr; column-gap: var(--space-16); row-gap: 4px; }
+.step-list__num {
+  grid-row: 1 / span 2; align-self: start;
+  font-size: var(--font-size-16); font-weight: var(--font-weight-800);
+  color: var(--color-bg-brand); line-height: 1.5;
+}
+.step-list__title { font-size: var(--font-size-16); font-weight: var(--font-weight-700); }
+.step-list__copy { font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary); }
+
+/* Square-bullet list, matching the theme's zero-radius language. */
+.bullet-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+.bullet-list li {
+  position: relative; padding-left: var(--space-24);
+  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary);
+}
+.bullet-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 6px; height: 6px; background: var(--color-bg-brand);
+}
+/* A footnote set off under a list by a hairline. */
+.list-note {
+  margin-top: var(--space-16); padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-muted);
+}
+
+/* Feature list — a rule on one edge instead of a full box: the same grouping at
+   far less weight, and it survives a narrow column. */
+.feature-list { display: grid; gap: var(--space-24); }
+.feature-list__item { border-left: 2px solid var(--color-neutral-grey-35); padding-left: var(--space-16); }
+.feature-list__title { font-size: var(--font-size-16); font-weight: var(--font-weight-700); margin-bottom: 4px; }
+.feature-list__copy { font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary); }
+/* On obsidian the grey rule glares and the secondary grey vanishes. Swap in the
+   values the theme already uses on dark: the cart drawer's translucent white
+   line, and the homepage strip's white-85 for body copy. */
+[data-section-theme="dark"] .feature-list__item { border-left-color: rgba(255, 255, 255, 0.25); }
+[data-section-theme="dark"] .feature-list__copy { color: var(--color-white-85); }
+
+@media (min-width: 900px) {
+  .fill-panel { padding: var(--space-32); }
+}
+
+/* ==========================================================================
    Affiliate program page — one section: supporting copy left, form right.
    Reuses .contact__intro for the header band and .accordion for the FAQ, so it
    inherits the content-page system rather than inventing a second one.
@@ -1081,21 +1179,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 .affiliate-page__body { padding: var(--space-40) var(--space-16) var(--space-48); }
 .affiliate-page__grid { display: grid; gap: var(--space-48); }
 
-/* ---- The form: the page's primary action ---- */
-/* A filled panel rather than a bordered one — the fields already carry obsidian
-   borders, and a box around boxes competes. The fill is what separates it. */
-.affiliate-page__form-card {
-  background: var(--color-bg-subtle);
-  padding: var(--space-24) var(--space-16);
-}
-.affiliate-page__form-title {
-  font-size: var(--font-size-24); font-weight: var(--font-weight-800);
-  letter-spacing: var(--letter-spacing-neg-0-3);
-}
-.affiliate-page__form-sub {
-  margin-top: var(--space-8);
-  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary);
-}
+/* ---- The form: the page's primary action ----
+   The panel itself is the shared .fill-panel (see "Shared content components"). */
 .affiliate-page__slot { margin-top: var(--space-24); }
 .affiliate-page__slot-empty {
   border: 1px dashed var(--color-border-default); padding: var(--space-24) var(--space-16);
@@ -1112,38 +1197,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   letter-spacing: var(--letter-spacing-neg-0-3); margin-bottom: var(--space-16);
 }
 
-.affiliate-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-24); }
-.affiliate-step { display: grid; grid-template-columns: 20px 1fr; column-gap: var(--space-16); row-gap: 4px; }
-.affiliate-step__num {
-  grid-row: 1 / span 2; align-self: start;
-  font-size: var(--font-size-16); font-weight: var(--font-weight-800);
-  color: var(--color-bg-brand); line-height: 1.5;
-}
-.affiliate-step__title { font-size: var(--font-size-16); font-weight: var(--font-weight-700); }
-.affiliate-step__copy { font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary); }
-
-.affiliate-reqs { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-8); }
-.affiliate-reqs li {
-  position: relative; padding-left: var(--space-24);
-  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary);
-}
-/* Square bullet, matching the theme's zero-radius language. */
-.affiliate-reqs li::before {
-  content: ""; position: absolute; left: 0; top: 0.55em;
-  width: 6px; height: 6px; background: var(--color-bg-brand);
-}
-.affiliate-note {
-  margin-top: var(--space-16); padding-top: var(--space-16);
-  border-top: 1px solid var(--color-border-subtle);
-  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-muted);
-}
-
-/* Rule on one edge instead of a full box — same grouping, far less weight, and
-   it survives the narrower column the two-up layout leaves for content. */
-.affiliate-channels { display: grid; gap: var(--space-24); }
-.affiliate-channel { border-left: 2px solid var(--color-neutral-grey-35); padding-left: var(--space-16); }
-.affiliate-channel__name { font-size: var(--font-size-16); font-weight: var(--font-weight-700); margin-bottom: 4px; }
-.affiliate-channel__note { font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary); }
+/* Steps, requirements and channels use the shared .step-list, .bullet-list /
+   .list-note and .feature-list components (see "Shared content components"). */
 
 .affiliate-faq { margin-top: var(--space-8); }
 
@@ -1213,7 +1268,6 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   }
   .affiliate-page__content { grid-column: 1; grid-row: 1; gap: var(--space-64); }
   .affiliate-page__form-col { grid-column: 2; grid-row: 1; position: sticky; top: 88px; }
-  .affiliate-page__form-card { padding: var(--space-32); }
   .affiliate-page__title { font-size: var(--font-size-24); }
 }
 
@@ -1221,6 +1275,117 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
    taller than the viewport and sticking just hides its own submit button. */
 @media (min-width: 900px) and (max-height: 700px) {
   .affiliate-page__form-col { position: static; }
+}
+
+/* ==========================================================================
+   Corporate Gifting page — sections/corporate-gifting.liquid.
+   Layout only: every component inside is shared. Both layout ideas are lifted
+   from existing pages rather than invented here:
+     - the hero and the demo are .contact__grid splits (Contact's 50/50 row);
+     - every text band is a 50/50 "heading | body" row with the Affiliate grid's
+       ratio and gap, so the section headings line up down the whole page and
+       the body copy keeps a readable measure instead of running 1,360px wide.
+   Spacing is all from the scale: bands 48/16 on mobile, 80/40 on desktop (the
+   Contact content column's 80, the site's 40px desktop gutter).
+   ========================================================================== */
+
+/* Rows are divided by the content-page hairline (.contact__intro's border) —
+   except into and out of the dark band, where the change of tone does it. */
+.gifting > * + * { border-top: 1px solid var(--color-neutral-grey-35); }
+.gifting > .gifting__band--dark,
+.gifting > .gifting__band--dark + * { border-top: 0; }
+
+/* Hero. This split stands where a content page's intro band would, so it takes
+   the intro's header clearance: 100px on mobile, 180px on desktop. */
+.gifting__hero-content { padding-top: 100px; }
+/* Mobile: full-width stacked buttons, 8 apart, 32 below the copy — the 404's
+   action row. Desktop lays them side by side (below). */
+.gifting__actions {
+  display: flex; flex-direction: column; gap: var(--space-8);
+  margin-top: var(--space-32);
+}
+
+.gifting__band { position: relative; padding: var(--space-48) var(--space-16); }
+.gifting__band-grid { display: flex; flex-direction: column; gap: var(--space-24); }
+/* The note under a section title — Contact's title + note pairing
+   (.contact__section-title, then 14px secondary). */
+.gifting__band-sub { font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-secondary); }
+
+/* The page's one dark band: the homepage affiliate strip's treatment. */
+.gifting__band--dark {
+  overflow: hidden;
+  background: var(--color-bg-inverse); color: var(--color-text-on-inverse);
+}
+.gifting__band--dark .gifting__band-grid { position: relative; z-index: 1; } /* above the grain */
+.gifting__band--dark .gifting__band-sub { color: var(--color-white-85); }
+
+/* Volume pricing: 24 between the price block and its points, as between the
+   Affiliate form card's heading and its form. */
+.gifting__price-points { margin-top: var(--space-24); }
+
+/* Bags — the Shop page's grid exactly: heading inset to the gutter, cards
+   full-bleed, 2 across on mobile. Three across on desktop instead of the shop's
+   four, because six bags split 3 + 3; four would strand two on their own row. */
+.gifting__bags { padding: var(--space-48) 0; }
+.gifting__bags-head { padding: 0 var(--space-16) var(--space-24); }
+.gifting__bag-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24) 12px; padding: 0 var(--space-16);
+}
+.gifting__footnote {
+  padding: var(--space-8) var(--space-16) 0;
+  font-size: var(--font-size-14); line-height: 1.6; color: var(--color-text-muted);
+}
+/* Theme-editor only (an empty bag block); never rendered to customers. */
+.gifting__editor-hint {
+  border: 1px dashed var(--color-border-default); padding: var(--space-24) var(--space-16);
+  font-size: var(--font-size-14); color: var(--color-text-muted);
+}
+
+/* Quote form — the Contact form's rows and fields, plus the grouped choices
+   Contact never needed. A group's question is set in the accordion's question
+   style (14 / 600 / 2%), since it is a question; options sit in the shop
+   filter's control rows (.choice). */
+.gifting__group { display: flex; flex-direction: column; gap: var(--space-16); }
+.gifting__group-label {
+  font-size: var(--font-size-14); font-weight: var(--font-weight-600);
+  letter-spacing: 0.02em; color: var(--field-color);
+}
+.gifting__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--space-16); }
+.gifting__choices--inline { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
+
+@media (min-width: 900px) {
+  /* Photo left, copy right — every split on the site runs this way (brand-intro,
+     Contact, the demo below), and the header depends on it: the logo is painted
+     white-then-dark across --logo-split, so it can only straddle a seam with the
+     dark side on the left. The client's layout had the photo right, which left
+     the logo half-invisible. Copy stays first in the DOM so mobile still leads
+     with the headline; row-reverse only swaps the desktop sides. */
+  .contact__grid.gifting__hero { flex-direction: row-reverse; }
+  .gifting__hero-content { padding-top: 180px; padding-bottom: var(--space-80); }
+  /* Side by side; 240px is the Shop's Load More width, wide enough that the
+     label and arrow sit apart rather than touching. Wraps if the column is narrow. */
+  .gifting__actions { flex-direction: row; flex-wrap: wrap; }
+  .gifting__actions .btn { width: auto; min-width: 240px; }
+
+  .gifting__band { padding: var(--space-80) var(--space-40); }
+  /* The Affiliate grid: 50/50, minmax(0, 1fr) so a long unbroken string can't
+     push a column past half, and the same fluid gap. */
+  .gifting__band-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 80px); align-items: start;
+  }
+
+  .gifting__bags { padding: var(--space-80) 0; }
+  /* Title left, note right on one baseline — the Shop head's arrangement. The
+     note keeps the homepage strip's 44ch measure. */
+  .gifting__bags-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-16);
+    padding: 0 var(--space-40) var(--space-24);
+  }
+  .gifting__bags-head .gifting__band-sub { max-width: 44ch; text-align: right; }
+  .gifting__bag-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24) var(--space-16); padding: 0; }
+  .gifting__footnote { padding: var(--space-8) var(--space-40) 0; }
 }
 
 /* #main-scoped: Shopify's own policy-*.css (injected on every policy page,
