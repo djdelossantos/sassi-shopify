@@ -146,7 +146,8 @@
                 title: block.settings.title,
                 image: block.settings.image,
                 tagline: block.settings.tagline,
-                meta: block.settings.spec
+                meta: block.settings.spec,
+                new_tab: true
               -%}
             </div>
           {%- elsif request.design_mode -%}
@@ -479,7 +480,7 @@
     { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Questions" },
 
     { "type": "header", "content": "Quote form" },
-    { "type": "text", "id": "quote_heading", "label": "Heading", "default": "Request a quote" },
+    { "type": "text", "id": "quote_heading", "label": "Heading", "default": "Request a quote and demo" },
     { "type": "textarea", "id": "quote_sub", "label": "Subtext", "default": "Tell us your numbers and we will send your quote." },
     { "type": "text", "id": "ph_name", "label": "Name placeholder", "default": "Name" },
     { "type": "text", "id": "ph_company", "label": "Company placeholder", "default": "Company" },

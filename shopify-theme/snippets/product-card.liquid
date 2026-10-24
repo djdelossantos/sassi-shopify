@@ -7,6 +7,8 @@
     image   — an image object that replaces the product/colour photo
     tagline — a secondary line under the title
     meta    — replaces the price in the info row (a spec, say)
+    new_tab — true opens the product in a new tab, for pages a visitor should
+              keep their place on (Corporate Gifting's quote journey)
   Leave them out and the card is exactly the standard product card.
 
   With a colour, the card shows that colour's photo and links to that colour's
@@ -61,7 +63,9 @@
   endif
   assign card_title = title | default: product.title
 -%}
-<a class="product-card reveal" href="{{ card_url }}">
+{%- comment -%} target="_blank" also keeps the site's page-transition router out of
+  the way: it only takes over links that open in the same tab. {%- endcomment -%}
+<a class="product-card reveal" href="{{ card_url }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>
   <div class="product-card__image">
     {%- if card_image -%}
       <img src="{{ card_image | image_url: width: 720 }}"
@@ -73,7 +77,7 @@
     {%- endif -%}
   </div>
   <div class="product-card__meta">
-    <p class="product-card__title">{{ card_title }}</p>
+    <p class="product-card__title">{{ card_title }}{% if new_tab %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}</p>
     {%- if tagline != blank -%}
       <p class="product-card__note">{{ tagline }}</p>
     {%- endif -%}
