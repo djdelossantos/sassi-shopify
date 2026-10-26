@@ -1459,6 +1459,42 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .gifting__footnote { padding: var(--space-16) var(--space-40) 0; }
 }
 
+/* ==========================================================================
+   BIR registration page — sections/bir-registration.liquid.
+   Layout only, taken from the Corporate Gifting bands — the same padding, 50/50
+   grid and light-grey band — so the two trust/sales pages read as one system.
+   Every component inside is shared.
+   ========================================================================== */
+/* The intro sub here is two sentences; the brand-intro copy measure (800px)
+   breaks it into two readable lines instead of one 1,000px line. */
+.bir__sub { max-width: 800px; margin-inline: auto; }
+.bir__band { padding: var(--space-48) var(--space-16); }
+.bir__band--subtle { background: var(--color-bg-subtle); }
+.bir__grid,
+.bir__stack { display: flex; flex-direction: column; gap: var(--space-24); }
+.bir__copy { margin-top: var(--space-8); }
+/* The seal: a portrait certificate, shown whole on the grey panel and capped so
+   it doesn't tower over the copy beside it — the full-size button is for reading. */
+.bir__seal-link { display: block; }
+.bir__seal img { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.bir__seal-actions { display: flex; justify-content: center; margin-top: var(--space-24); }
+.bir__seal-actions .btn { width: auto; min-width: 240px; }
+/* Theme-editor only (no seal uploaded yet); never rendered to customers. */
+.bir__editor-hint {
+  border: 1px dashed var(--color-border-default); padding: var(--space-24) var(--space-16);
+  font-size: var(--font-size-14); color: var(--color-text-muted);
+}
+@media (min-width: 900px) {
+  .bir__band { padding: var(--space-80) var(--space-40); }
+  .bir__grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 80px); align-items: center;
+  }
+  /* No seal uploaded yet: the copy takes the row rather than half of it. */
+  .bir__grid > :only-child { grid-column: 1 / -1; }
+  .bir__stack { gap: var(--space-40); }
+}
+
 /* #main-scoped: Shopify's own policy-*.css (injected on every policy page,
    load order outside our control) sets the same .shopify-policy__container
    class to max-width:65ch + 20px padding. Same specificity as a bare class

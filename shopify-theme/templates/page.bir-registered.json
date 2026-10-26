@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "bir": {
+      "type": "bir-registration",
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "title": "Legit. On paper.",
+            "copy": "Registered with the BIR. Official and on record."
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "title": "Zero guesswork.",
+            "copy": "You know exactly who you're buying from."
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "title": "In it for the long haul.",
+            "copy": "We're here for your daily grind. Today and every day after."
+          }
+        }
+      },
+      "block_order": ["point-1", "point-2", "point-3"],
+      "settings": {
+        "heading": "SASSi is",
+        "heading_accent": "BIR Registered.",
+        "sub": "We're officially registered with the Bureau of Internal Revenue (BIR) of the Philippines. Real brand, real business, made for your daily grind.",
+        "seal_heading": "Our BIR registration seal",
+        "seal_copy": "<p>This is our official seal. Take a closer look anytime.</p>",
+        "seal_note": "SASSi is a brand of SASSi Marketing.",
+        "seal_button": "View full size",
+        "points_heading": "What this means for you"
+      }
+    }
+  },
+  "order": ["bir"]
+}

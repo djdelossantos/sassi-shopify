@@ -1,0 +1,118 @@
+{%- comment -%}
+  "SASSi is BIR Registered" page — a short trust page: who we are on paper, the
+  seal itself, and what that means for a buyer.
+
+  The client first built it by pasting from a rendered web page into the page
+  editor, which carried that page's computed styles inline on every element
+  (~57 KB of style attributes over ~800 bytes of content). Inline styles beat the
+  theme, so it could never match the site. Here the copy lives in section
+  settings and the page body is not rendered at all, so nothing pasted into the
+  page editor can override the design again.
+
+  Built from existing parts:
+    intro     .contact__intro — the content-page header band
+    seal      50/50 row: copy | the seal in a .fill-panel, with a "view full size"
+              button that opens the full-resolution file in a new tab ("take a
+              closer look") rather than a new lightbox component
+    meaning   light-grey band, heading over a .feature-list--row — the same
+              treatment as Corporate Gifting's Paperwork section
+{%- endcomment -%}
+
+{%- assign points = section.blocks | where: 'type', 'point' -%}
+
+<section class="bir" data-section="bir">
+  <div class="contact__intro" data-section-theme="light">
+    <span class="noise" aria-hidden="true"></span>
+    <div class="contact__intro-inner">
+      <h1 class="contact__heading">
+        {{ section.settings.heading }}
+        {%- if section.settings.heading_accent != blank %} <span class="text-brand">{{ section.settings.heading_accent | replace: ' ', '&nbsp;' }}</span>{% endif -%}
+      </h1>
+      {%- if section.settings.sub != blank -%}
+        <p class="contact__sub bir__sub">{{ section.settings.sub }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="bir__band" data-section-theme="light">
+    <div class="bir__grid">
+      <div class="reveal">
+        <h2 class="contact__section-title">{{ section.settings.seal_heading }}</h2>
+        {%- if section.settings.seal_copy != blank -%}
+          <div class="rte bir__copy">{{ section.settings.seal_copy }}</div>
+        {%- endif -%}
+        {%- if section.settings.seal_note != blank -%}
+          <p class="list-note">{{ section.settings.seal_note }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- assign seal = section.settings.seal_image -%}
+      {%- if seal != blank -%}
+        <div class="fill-panel bir__seal reveal">
+          <a class="bir__seal-link" href="{{ seal | image_url: width: 2400 }}" target="_blank" rel="noopener">
+            <img src="{{ seal | image_url: width: 1000 }}" alt="{{ seal.alt | default: 'SASSi BIR registration seal' | escape }}"
+                 width="{{ seal.width }}" height="{{ seal.height }}" loading="lazy">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          {%- if section.settings.seal_button != blank -%}
+            <div class="bir__seal-actions">
+              {%- capture seal_full -%}{{ seal | image_url: width: 2400 }}{%- endcapture -%}
+              {%- render 'button', label: section.settings.seal_button, style: 'outline', href: seal_full, attrs: 'target="_blank" rel="noopener"' -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- elsif request.design_mode -%}
+        <p class="bir__editor-hint">Add the seal image: Theme settings for this section → "Seal image".</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if points.size > 0 -%}
+    <div class="bir__band bir__band--subtle" data-section-theme="light">
+      <div class="bir__stack">
+        <h2 class="contact__section-title reveal">{{ section.settings.points_heading }}</h2>
+        <div class="feature-list feature-list--row reveal">
+          {%- for block in points -%}
+            <div class="feature-list__item" {{ block.shopify_attributes }}>
+              <h3 class="feature-list__title">{{ block.settings.title }}</h3>
+              <p class="feature-list__copy">{{ block.settings.copy }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "BIR registration",
+  "settings": [
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "SASSi is" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent (red)", "default": "BIR Registered." },
+    { "type": "textarea", "id": "sub", "label": "Subtext", "default": "We're officially registered with the Bureau of Internal Revenue (BIR) of the Philippines. Real brand, real business, made for your daily grind." },
+
+    { "type": "header", "content": "Seal" },
+    { "type": "text", "id": "seal_heading", "label": "Heading", "default": "Our BIR registration seal" },
+    { "type": "richtext", "id": "seal_copy", "label": "Copy", "default": "<p>This is our official seal. Take a closer look anytime.</p>" },
+    { "type": "text", "id": "seal_note", "label": "Note", "default": "SASSi is a brand of SASSi Marketing." },
+    { "type": "image_picker", "id": "seal_image", "label": "Seal image", "info": "Upload the full-resolution scan: the button opens it at full size so visitors can read it." },
+    { "type": "text", "id": "seal_button", "label": "Button label", "default": "View full size" },
+
+    { "type": "header", "content": "What this means" },
+    { "type": "text", "id": "points_heading", "label": "Heading", "default": "What this means for you" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Legit. On paper." },
+        { "type": "textarea", "id": "copy", "label": "Copy", "default": "Registered with the BIR. Official and on record." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BIR registration" }]
+}
+{% endschema %}
