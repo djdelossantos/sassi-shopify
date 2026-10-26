@@ -13,7 +13,8 @@
     intro     .contact__intro — the content-page header band
     seal      50/50 row: copy | the seal in a .fill-panel, with a "view full size"
               button that opens the full-resolution file in a new tab ("take a
-              closer look") rather than a new lightbox component
+              closer look") rather than a new lightbox component. The seal is
+              BIR's QR code, shown on a white square so it scans
     meaning   light-grey band, heading over a .feature-list--row — the same
               treatment as Corporate Gifting's Paperwork section
 {%- endcomment -%}
@@ -46,11 +47,16 @@
         {%- endif -%}
       </div>
 
+      {%- comment -%} The seal is BIR's QR code, so it's set on a white square: a
+        QR needs a light quiet zone around it, and phone scanners struggle against
+        the grey panel. Until the file is uploaded, a placeholder of the same size
+        stands in — corner markers and a scatter of modules, deliberately not a
+        scannable code. {%- endcomment -%}
       {%- assign seal = section.settings.seal_image -%}
-      {%- if seal != blank -%}
-        <div class="fill-panel bir__seal reveal">
-          <a class="bir__seal-link" href="{{ seal | image_url: width: 2400 }}" target="_blank" rel="noopener">
-            <img src="{{ seal | image_url: width: 1000 }}" alt="{{ seal.alt | default: 'SASSi BIR registration seal' | escape }}"
+      <div class="fill-panel bir__seal reveal">
+        {%- if seal != blank -%}
+          <a class="bir__seal-frame" href="{{ seal | image_url: width: 2400 }}" target="_blank" rel="noopener">
+            <img src="{{ seal | image_url: width: 1000 }}" alt="{{ seal.alt | default: 'SASSi BIR registration QR code' | escape }}"
                  width="{{ seal.width }}" height="{{ seal.height }}" loading="lazy">
             <span class="visually-hidden">(opens full size in a new tab)</span>
           </a>
@@ -60,10 +66,15 @@
               {%- render 'button', label: section.settings.seal_button, style: 'outline', href: seal_full, attrs: 'target="_blank" rel="noopener"' -%}
             </div>
           {%- endif -%}
-        </div>
-      {%- elsif request.design_mode -%}
-        <p class="bir__editor-hint">Add the seal image: Theme settings for this section → "Seal image".</p>
-      {%- endif -%}
+        {%- else -%}
+          <div class="bir__seal-frame bir__seal-frame--placeholder" role="img" aria-label="BIR registration QR code, coming soon">
+            <svg viewBox="0 0 29 29" aria-hidden="true" shape-rendering="crispEdges">
+              <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z M22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3z M0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2z" fill-rule="evenodd"/>
+              <path d="M9 0h1v1H9zM11 1h2v1h-2zM14 0h1v2h-1zM16 2h2v1h-2zM19 0h1v1h-1zM9 3h1v2H9zM12 4h3v1h-3zM17 4h1v2h-1zM10 6h2v1h-2zM14 6h1v1h-1zM19 5h1v2h-1zM0 9h2v1H0zM3 9h1v2H3zM5 10h2v1H5zM9 9h3v1H9zM13 9h1v2h-1zM16 9h2v1h-2zM20 9h1v1h-1zM23 9h2v1h-2zM27 9h2v1h-2zM1 12h1v2H1zM4 13h2v1H4zM8 12h1v1H8zM10 12h2v2h-2zM14 13h3v1h-3zM19 12h1v2h-1zM22 12h1v1h-1zM25 12h3v1h-3zM0 16h2v1H0zM3 15h1v1H3zM6 16h2v1H6zM9 15h1v2H9zM12 16h1v1h-1zM15 16h2v2h-2zM18 15h1v1h-1zM21 16h2v1h-2zM25 15h1v2h-1zM27 16h2v1h-2zM2 19h2v1H2zM5 18h1v2H5zM8 19h3v1H8zM13 19h1v1h-1zM16 19h1v2h-1zM19 18h2v1h-2zM23 19h1v1h-1zM26 19h2v1h-2zM9 22h1v2H9zM11 23h2v1h-2zM14 22h2v1h-2zM17 23h1v2h-1zM20 22h3v1h-3zM24 23h1v1h-1zM26 22h1v2h-1zM10 26h2v1h-2zM13 25h1v2h-1zM15 27h3v1h-3zM19 25h1v1h-1zM21 26h2v2h-2zM24 27h2v1h-2zM27 25h2v1h-2z"/>
+            </svg>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 
@@ -97,7 +108,7 @@
     { "type": "text", "id": "seal_heading", "label": "Heading", "default": "Our BIR registration seal" },
     { "type": "richtext", "id": "seal_copy", "label": "Copy", "default": "<p>This is our official seal. Take a closer look anytime.</p>" },
     { "type": "text", "id": "seal_note", "label": "Note", "default": "SASSi is a brand of SASSi Marketing." },
-    { "type": "image_picker", "id": "seal_image", "label": "Seal image", "info": "Upload the full-resolution scan: the button opens it at full size so visitors can read it." },
+    { "type": "image_picker", "id": "seal_image", "label": "Seal (BIR QR code)", "info": "Upload BIR's QR code at full resolution (PNG). It sits on a white square so phones can scan it; until then a placeholder shows." },
     { "type": "text", "id": "seal_button", "label": "Button label", "default": "View full size" },
 
     { "type": "header", "content": "What this means" },

@@ -1473,25 +1473,25 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
 .bir__grid,
 .bir__stack { display: flex; flex-direction: column; gap: var(--space-24); }
 .bir__copy { margin-top: var(--space-8); }
-/* The seal: a portrait certificate, shown whole on the grey panel and capped so
-   it doesn't tower over the copy beside it — the full-size button is for reading. */
-.bir__seal-link { display: block; }
-.bir__seal img { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+/* The seal is BIR's QR code. It sits on a white square inside the grey panel: a
+   QR needs a light quiet zone round it, and phone scanners struggle against the
+   grey. 320px is ample to scan from a screen. The placeholder is forced square
+   and drawn in the light grey, so it reads as a stand-in, not a code. */
+.bir__seal-frame {
+  display: block; width: 100%; max-width: 320px; margin: 0 auto;
+  padding: var(--space-16); background: var(--color-bg-primary);
+}
+.bir__seal-frame img { display: block; width: 100%; height: auto; }
+.bir__seal-frame--placeholder { aspect-ratio: 1 / 1; }
+.bir__seal-frame--placeholder svg { display: block; width: 100%; height: 100%; fill: var(--color-neutral-grey-35); }
 .bir__seal-actions { display: flex; justify-content: center; margin-top: var(--space-24); }
 .bir__seal-actions .btn { width: auto; min-width: 240px; }
-/* Theme-editor only (no seal uploaded yet); never rendered to customers. */
-.bir__editor-hint {
-  border: 1px dashed var(--color-border-default); padding: var(--space-24) var(--space-16);
-  font-size: var(--font-size-14); color: var(--color-text-muted);
-}
 @media (min-width: 900px) {
   .bir__band { padding: var(--space-80) var(--space-40); }
   .bir__grid {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(40px, 5vw, 80px); align-items: center;
   }
-  /* No seal uploaded yet: the copy takes the row rather than half of it. */
-  .bir__grid > :only-child { grid-column: 1 / -1; }
   .bir__stack { gap: var(--space-40); }
 }
 
