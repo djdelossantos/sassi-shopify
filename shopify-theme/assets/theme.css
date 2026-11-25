@@ -787,8 +787,7 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   /* ---- Mega menu (snippets/header-submenu) ----
      A full-width white panel under the header with a column per menu group — the
      footer's link columns, brought up into the header. Opens on hover or keyboard
-     focus; the close button and Esc dismiss it (theme.js initMegaMenu), which is
-     also the way out on touch screens, where there's no hover to leave.
+     focus, and Esc dismisses it (theme.js initMegaMenu).
      The item is position:static, so the panel anchors to the fixed header and
      spans its full width. The item's hit area is stretched down to the header's
      bottom edge (padding plus an equal negative margin, so nothing moves) and the
@@ -807,7 +806,7 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .site-header__item:focus-within .site-header__sub {
     opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
   }
-  /* Dismissed (close button / Esc) wins over hover until the pointer leaves. */
+  /* Dismissed (Esc) wins over hover until the pointer leaves. */
   .site-header__item.is-dismissed .site-header__sub {
     opacity: 0; visibility: hidden; transform: translateY(-4px);
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
@@ -832,17 +831,13 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
     font-size: var(--font-size-16); font-weight: var(--font-weight-900);
     letter-spacing: 0; text-transform: uppercase; color: var(--color-text-primary);
   }
-  .site-header__sub-panel .submenu__list a { padding: var(--space-8) 0; }
+  /* One step down the type scale from the 16px nav links, so the column
+     headings lead and the links read as the list beneath them. */
+  .site-header__sub-panel .submenu__list a { padding: var(--space-8) 0; font-size: var(--font-size-14); }
   /* The open item stays marked in the nav, in the brand red the shop page uses
      for its active tab — the reference's underline, in SASSi's terms. */
   .site-header__item:not(.is-dismissed):hover > a,
   .site-header__item:not(.is-dismissed):focus-within > a { color: var(--color-bg-brand); }
-  .site-header__mega-close {
-    position: absolute; top: var(--space-24); right: var(--space-40);
-    display: flex; color: var(--color-text-primary); transition: color 0.2s ease;
-  }
-  .site-header__mega-close:hover { color: var(--color-bg-brand); }
-  .site-header__mega-close .icon { width: 24px; height: 24px; }
   /* While a panel is open the header joins it: a white bar with dark nav, icons
      and logo, so header and panel read as one block even over the dark hero.
      Specific enough to beat the per-section .on-dark tinting and the logo's

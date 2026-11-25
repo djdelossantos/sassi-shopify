@@ -1436,8 +1436,7 @@
   }
 
   // Header mega menu: panels open on hover / keyboard focus in CSS. This adds
-  // the ways to close one without moving away — the close button and Esc —
-  // which is also the only exit on touch screens. Dismissing marks the item
+  // Esc, to close one without moving away. Dismissing marks the item
   // .is-dismissed (CSS hides its panel) until the pointer leaves it, so the
   // panel doesn't pop straight back open under a still-resting cursor. The
   // header lives outside <main> and survives page swaps, so bind once.
@@ -1452,8 +1451,6 @@
       if (item.contains(document.activeElement)) { document.activeElement.blur(); }
     };
     items.forEach(function (item) {
-      var close = item.querySelector("[data-mega-close]");
-      if (close) { close.addEventListener("click", function () { dismiss(item); }); }
       item.addEventListener("mouseleave", function () { item.classList.remove("is-dismissed"); });
       // Tabbing back onto the item re-opens it.
       item.addEventListener("keyup", function (e) { if (e.key === "Tab") { item.classList.remove("is-dismissed"); } });

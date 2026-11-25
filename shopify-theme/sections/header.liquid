@@ -33,7 +33,6 @@
               <a href="{{ link.url }}" aria-haspopup="true">{{ link.title }}</a>
               <div class="site-header__sub">
                 <div class="site-header__sub-panel">
-                  <button type="button" class="site-header__mega-close" data-mega-close aria-label="Close menu">{% render 'icon', name: 'close' %}</button>
                   {%- render 'header-submenu', link: link, auto: auto_sub, all_label: section.settings.all_label -%}
                 </div>
               </div>
