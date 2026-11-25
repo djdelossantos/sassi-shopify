@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "gifting": {
@@ -7,27 +16,31 @@
           "type": "reason",
           "settings": {
             "title": "Used every day.",
-            "copy": "A work bag goes to the office, so your gift gets seen."
+            "copy": "A work bag goes to the office, so your gift gets seen.",
+            "image": "shopify://shop_images/Artemis_-_Black_-_Detail_8.png"
           }
         },
         "why-2": {
           "type": "reason",
           "settings": {
             "title": "Built for the commute.",
-            "copy": "Water-repellent nylon. Rain lands, rain rolls off. Laptop sleeves from 13 to 16 inches."
+            "copy": "Water-repellent nylon. Rain lands, rain rolls off. Laptop sleeves from 13 to 16 inches.",
+            "image": "shopify://shop_images/Travel-series_img_2x_a4a67aa2-fac8-4996-9b2e-bd1a9ad0b4d3.png"
           }
         },
         "why-3": {
           "type": "reason",
           "settings": {
             "title": "Easy to order.",
-            "copy": "Ready stock, nationwide delivery, and an invoice your finance team accepts."
+            "copy": "Ready stock, nationwide delivery, and an invoice your finance team accepts.",
+            "image": "shopify://shop_images/sj030CialQ2wYXt4QeAA_Q.png"
           }
         },
         "bag-atlas": {
           "type": "bag",
           "settings": {
             "product": "atlas-backpack",
+            "title": "",
             "tagline": "Built for the daily grind.",
             "spec": "Up to 15-inch laptop"
           }
@@ -36,6 +49,7 @@
           "type": "bag",
           "settings": {
             "product": "aries-slim-laptop-backpack-water-repellent-nylon-minimalist-commuter-bag",
+            "title": "",
             "tagline": "Two zips. Zero digging.",
             "spec": "Up to 15-inch laptop"
           }
@@ -44,6 +58,7 @@
           "type": "bag",
           "settings": {
             "product": "atreus-backpack",
+            "title": "",
             "tagline": "Snap, flip, done.",
             "spec": "Up to 16-inch laptop"
           }
@@ -52,6 +67,7 @@
           "type": "bag",
           "settings": {
             "product": "athena-handbag",
+            "title": "",
             "tagline": "Carries the day.",
             "spec": "Fits 13-inch laptop"
           }
@@ -60,6 +76,7 @@
           "type": "bag",
           "settings": {
             "product": "artemis-tote",
+            "title": "",
             "tagline": "Room for all of it.",
             "spec": "Fits 13-inch laptop"
           }
@@ -68,6 +85,7 @@
           "type": "bag",
           "settings": {
             "product": "apollo-tote",
+            "title": "",
             "tagline": "Pack it all in.",
             "spec": "Up to 16-inch laptop"
           }
@@ -190,6 +208,7 @@
         "sub": "Premium work bags for your team and clients. Laptop-ready, water-repellent, built for the commute. Bulk orders from {min} bags.",
         "quote_label": "Request a quote",
         "demo_label": "Book an office demo",
+        "hero_image": "shopify://shop_images/Apollo_-_Black_-_Detail_8.png",
         "why_heading": "Why SASSi for gifting",
         "why_sub": "Most corporate gifts end up in a drawer. These end up on your team's shoulders.",
         "bags_heading": "Six work bags",
@@ -197,6 +216,7 @@
         "bags_footnote": "Stock per color is limited. We confirm colors with your quote.",
         "demo_heading": "Want to experience SASSi before placing an order?",
         "demo_copy": "We bring SASSi to you to experience first-hand, then you decide.",
+        "demo_image": "shopify://shop_images/Work-series_img_2x_c5972368-0889-4c4b-9188-b9a65b88f424.png",
         "steps_heading": "How to order",
         "pricing_heading": "Volume pricing",
         "price": "PHP 2,990",
@@ -207,7 +227,18 @@
         "paper_heading": "Paperwork and payment",
         "faq_heading": "Questions",
         "quote_heading": "Request a quote and demo",
-        "quote_sub": "Tell us your numbers and we will send your quote."
+        "quote_sub": "Tell us your numbers and we will send your quote.",
+        "ph_name": "Name",
+        "ph_company": "Company",
+        "ph_email": "Work email",
+        "ph_role": "Role (optional)",
+        "ph_mobile": "Mobile (optional)",
+        "ph_bags": "Number of bags (min. {min})",
+        "ph_date": "Delivery date needed (optional)",
+        "models_label": "Models of interest",
+        "logo_label": "Interested in adding your logo?",
+        "demo_option": "We'd like an office demo first",
+        "success_message": "Thanks — your request is in. We'll send your quote shortly."
       }
     }
   },

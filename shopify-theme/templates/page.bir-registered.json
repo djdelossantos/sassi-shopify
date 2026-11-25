@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "bir": {
@@ -25,11 +34,15 @@
           }
         }
       },
-      "block_order": ["point-1", "point-2", "point-3"],
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ],
       "settings": {
         "heading": "SASSi is",
         "heading_accent": "BIR Registered.",
-        "sub": "We're officially registered with the Bureau of Internal Revenue (BIR) of the Philippines. Real brand, real business, made for your daily grind.",
+        "sub": "We're officially registered with the Bureau of Internal Revenue (BIR) of the Philippines.<br> Real brand, real business, made for your daily grind.",
         "seal_heading": "Our BIR registration seal",
         "seal_copy": "<p>This is our official seal. Take a closer look anytime.</p>",
         "seal_note": "SASSi is a brand of SASSi Marketing.",
@@ -38,5 +51,7 @@
       }
     }
   },
-  "order": ["bir"]
+  "order": [
+    "bir"
+  ]
 }
