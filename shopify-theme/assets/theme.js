@@ -1451,6 +1451,13 @@
       if (item.contains(document.activeElement)) { document.activeElement.blur(); }
     };
     items.forEach(function (item) {
+      // Following a link closes the panel. The page-transition router swaps
+      // <main> without reloading, so the header — and this panel — stay put:
+      // the pointer is still resting over the panel and the clicked link keeps
+      // focus, and either would hold it open over the new page.
+      item.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("a[href]")) { dismiss(item); }
+      });
       item.addEventListener("mouseleave", function () { item.classList.remove("is-dismissed"); });
       // Tabbing back onto the item re-opens it.
       item.addEventListener("keyup", function (e) { if (e.key === "Tab") { item.classList.remove("is-dismissed"); } });
