@@ -206,9 +206,27 @@
   </aside>
 
   <div class="shop__main">
-  {%- paginate collection.products by 24 -%}
+  {%- paginate collection.products by 50 -%}
+    {%- comment -%}
+      All Bags (/collections/all) lists newest first. That collection is
+      Shopify's automatic "all products" one: it has no admin page, so its sort
+      can't be set there, and it defaults to A–Z by title. Real collections
+      (Backpacks, New Arrivals…) keep whatever sort is chosen for them in admin —
+      New Arrivals may be hand-ordered. An explicit ?sort_by in the URL still wins.
+
+      Sorting happens within the page, so the page holds 50 (Shopify's maximum)
+      to keep the whole catalogue on one page. Past 50 products this would only
+      order each page; at that point make a real "All Bags" collection sorted
+      "Newest" in admin and point the menu at it.
+    {%- endcomment -%}
+    {%- liquid
+      assign shop_products = collection.products
+      if collection.handle == 'all' and collection.sort_by == blank
+        assign shop_products = collection.products | sort: 'created_at' | reverse
+      endif
+    -%}
     <div class="shop__grid" data-shop-grid>
-      {%- for product in collection.products -%}
+      {%- for product in shop_products -%}
         {%- comment -%} Pre-hide past the first page so there's no flash of the full
           grid before initShop runs; it takes over the visibility from there. {%- endcomment -%}
         <div class="shop__cell" data-type="{{ product.type | handle }}"{% if forloop.index0 >= page_size %} hidden{% endif %}>
@@ -226,7 +244,7 @@
     {%- endif -%}
 
     {%- comment -%} Load More reveals within the current page; once a collection runs
-      past 24 products the standard pager takes over for the rest. {%- endcomment -%}
+      past 50 products the standard pager takes over for the rest. {%- endcomment -%}
     {%- if paginate.pages > 1 -%}
       <nav class="shop__pagination">{{ paginate | default_pagination }}</nav>
     {%- endif -%}
