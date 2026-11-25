@@ -88,6 +88,20 @@
                data-type-link>{{ v.label }}</a>
           {%- endfor -%}
         </div>
+        {%- comment -%} Mobile: the same choices as a dropdown, since a row of tabs
+          stops fitting as bag types are added. Each option's value is its tab's
+          position, and choosing one clicks that tab (theme.js initTypeSelect), so
+          filtering, history and the active state all run through the one path. {%- endcomment -%}
+        <label class="visually-hidden" for="ShopTypeSelect">Product type</label>
+        <select class="field shop__type-select" id="ShopTypeSelect" data-type-select>
+          <option value="0"{% if type_filter.active_values.size == 0 %} selected{% endif %}>All Bags</option>
+          {%- assign opt = 0 -%}
+          {%- for v in type_filter.values -%}
+            {%- unless type_list contains v.value -%}{%- continue -%}{%- endunless -%}
+            {%- assign opt = opt | plus: 1 -%}
+            <option value="{{ opt }}"{% if v.active and type_filter.active_values.size == 1 %} selected{% endif %}>{{ v.label }}</option>
+          {%- endfor -%}
+        </select>
       {%- else -%}
         {%- comment -%} Fallback until Product type is enabled in Search & Discovery:
           client-side tabs over the products on this page. {%- endcomment -%}
@@ -99,6 +113,17 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
+        <label class="visually-hidden" for="ShopTypeSelect">Product type</label>
+        <select class="field shop__type-select" id="ShopTypeSelect" data-type-select>
+          <option value="0" selected>All Bags</option>
+          {%- assign opt = 0 -%}
+          {%- for t in type_list -%}
+            {%- if t != blank -%}
+              {%- assign opt = opt | plus: 1 -%}
+              <option value="{{ opt }}">{{ t }}</option>
+            {%- endif -%}
+          {%- endfor -%}
+        </select>
       {%- endif -%}
       <button class="shop__filters" data-filters-toggle aria-expanded="false" aria-controls="shop-filters">
         <span data-filters-label>Filters</span>

@@ -1,0 +1,74 @@
+{%- comment -%}
+  The list under a main-menu item — the desktop hover dropdown and the mobile
+  drawer render the same markup; the header's CSS styles each place.
+  Params: link (a main-menu link), auto (true = build the collections list),
+          all_label (the label for /collections/all, e.g. "All Bags").
+
+  Two sources, menu first:
+   - If the item has children in admin → Navigation, those are shown, in the
+     merchant's order. A child that has children of its own becomes a headed
+     group (a column on desktop) — e.g. "Collections" over the seasonal ones and
+     "Bag types" over Backpacks, Totes…
+   - Otherwise, for the Shop link, it lists All Bags then every collection that
+     has products — so a new seasonal collection appears without anyone having
+     to edit the menu. Shopify returns collections alphabetically by handle.
+  The current collection is marked with aria-current, which the CSS shows in the
+  brand red, as the shop page's active type tab is.
+{%- endcomment -%}
+{%- liquid
+  assign current = ''
+  if template.name == 'collection'
+    assign current = collection.url
+  endif
+-%}
+{%- if auto -%}
+  {%- liquid
+    assign shown = 1
+    for c in collections
+      if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage'
+        assign shown = shown | plus: 1
+      endif
+    endfor
+  -%}
+  <ul class="submenu__list{% if shown > 6 %} submenu__list--cols{% endif %}">
+    <li><a href="{{ routes.all_products_collection_url }}"{% if current == routes.all_products_collection_url %} aria-current="page"{% endif %}>{{ all_label | default: 'All Bags' }}</a></li>
+    {%- for c in collections -%}
+      {%- if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage' -%}
+        <li><a href="{{ c.url }}"{% if current == c.url %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  {%- comment -%} Plain children first as one list, then any headed groups. {%- endcomment -%}
+  {%- liquid
+    assign plain = 0
+    for child in link.links
+      if child.links.size == 0
+        assign plain = plain | plus: 1
+      endif
+    endfor
+  -%}
+  <div class="submenu__groups">
+    {%- if plain > 0 -%}
+      <ul class="submenu__list{% if plain > 6 %} submenu__list--cols{% endif %}">
+        {%- for child in link.links -%}
+          {%- if child.links.size == 0 -%}
+            <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- for child in link.links -%}
+      {%- if child.links.size > 0 -%}
+        <div class="submenu__group">
+          <p class="submenu__heading">{{ child.title }}</p>
+          <ul class="submenu__list">
+            {%- for grand in child.links -%}
+              <li><a href="{{ grand.url }}"{% if grand.current %} aria-current="page"{% endif %}>{{ grand.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

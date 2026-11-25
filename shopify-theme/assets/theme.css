@@ -124,6 +124,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--color-obsidian
   font-size: var(--font-size-14); color: var(--field-color); cursor: pointer;
 }
 .choice input { flex: none; margin: 0; }
+/* A .field that's a <select>: the OS draws its own arrow (and on some platforms
+   its own border) until appearance is reset, so reset it and draw an obsidian
+   chevron back in — the same one the Affiliate form's dropdown uses. */
+select.field {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  padding-right: var(--space-40); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2312100e' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--space-16) center;
+}
 
 /* ---- Header ----
    Mobile (Figma 390x60): solid obsidian bar, content always white.
@@ -190,6 +199,33 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--color-obsidian
 .site-header.is-open .site-header__drawer a:nth-child(2) { transition-delay: 0.18s; }
 .site-header.is-open .site-header__drawer a:nth-child(3) { transition-delay: 0.24s; }
 body.has-menu-open { overflow: hidden; }
+/* Lists under a main-menu item — shared by the desktop dropdown and the mobile
+   drawer. Rows are spaced by padding on the link, not margins between items, so
+   both columns of a two-column list start level. Current page and hover take the
+   brand red, as the shop page's active type tab does. */
+.submenu__groups { display: flex; gap: var(--space-40); }
+.submenu__list { list-style: none; margin: 0; padding: 0; }
+.submenu__list li { break-inside: avoid; }
+.submenu__list--cols { columns: 2; column-gap: var(--space-40); }
+.submenu__list a {
+  display: inline-block; padding: 4px 0;
+  font-size: var(--font-size-16); font-weight: var(--font-weight-400); white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.submenu__list a:hover, .submenu__list a[aria-current] { color: var(--color-bg-brand); }
+.submenu__heading {
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-12); font-weight: var(--font-weight-700);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted);
+}
+/* In the drawer: one column under its item, at a size that reads as secondary
+   to the 32px main links; the drawer scrolls if the list outgrows the screen. */
+.site-header__drawer { overflow-y: auto; }
+.site-header__drawer-sub { margin-top: calc(-1 * var(--space-8)); }
+.site-header__drawer .submenu__list--cols { columns: 1; }
+.site-header__drawer .submenu__list a { font-size: var(--font-size-18); font-weight: var(--font-weight-400); }
+.site-header__drawer .submenu__groups { flex-direction: column; gap: var(--space-24); }
+.site-header__drawer .submenu__heading { color: rgba(255, 255, 255, 0.6); }
 .site-header__inner {
   flex: 0 0 auto;
   display: flex; align-items: center; justify-content: space-between;
@@ -748,6 +784,26 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .site-header__burger { display: none; }
   .site-header__nav { display: flex; gap: var(--space-24); font-weight: var(--font-weight-800); font-size: var(--font-size-16); }
   .site-header__nav a:hover { color: var(--color-bg-brand); }
+  /* Hover/keyboard dropdown under a main-menu item (snippets/header-submenu).
+     The 16px padding-top is a bridge: it keeps the pointer inside the item on its
+     way down to the panel, so the menu doesn't close in the gap. Always a white
+     panel with dark text, whatever the header is currently tinted over. */
+  .site-header__item { position: relative; }
+  .site-header__sub {
+    position: absolute; top: 100%; left: calc(-1 * var(--space-24));
+    padding-top: var(--space-16);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .site-header__item:hover .site-header__sub,
+  .site-header__item:focus-within .site-header__sub {
+    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  }
+  .site-header__sub-panel {
+    background: var(--color-bg-primary); color: var(--color-text-primary);
+    border: 1px solid var(--color-neutral-grey-35);
+    padding: var(--space-16) var(--space-24);
+  }
   /* equal-weight side groups so the logo lands on true centre */
   .site-header__left { width: auto; flex: 1 1 0; }
   .site-header__icons { width: auto; flex: 1 1 0; }
@@ -1542,6 +1598,16 @@ a.shop__type { text-decoration: none; white-space: nowrap; }
   font-size: var(--font-size-16); color: var(--color-text-primary);
 }
 .shop__filters .icon { width: 20px; height: 20px; }
+/* Product type: tabs on desktop, a dropdown on mobile, where a row of tabs
+   stops fitting once there are more than a handful of bag types. Only real tab
+   rows ([data-shop-types]) give way — the empty placeholder that keeps Filters
+   pinned right when there are no tabs stays. */
+.shop__type-select { display: none; }
+@media (max-width: 899px) {
+  .shop__types[data-shop-types] { display: none; }
+  .shop__type-select { display: block; width: auto; flex: 0 1 220px; min-width: 0; }
+  .shop__toolbar { align-items: center; }
+}
 /* Mobile: the panel is a plain stacked block that collapses to nothing. */
 .shop__filter-panel {
   display: grid; grid-template-rows: 0fr;

@@ -1435,6 +1435,24 @@
     });
   }
 
+  // Shop page, mobile: the product-type dropdown stands in for the tab row. An
+  // option's value is its tab's position, so choosing one just clicks that tab —
+  // the tab's own handler does the filtering, history and active state. Bound
+  // once on the document: the shop section is re-rendered on every filter
+  // change, and a delegated listener survives that without re-binding.
+  var typeSelectBound = false;
+  function initTypeSelect() {
+    if (typeSelectBound) { return; }
+    typeSelectBound = true;
+    document.addEventListener("change", function (e) {
+      var select = e.target.closest ? e.target.closest("[data-type-select]") : null;
+      if (!select) { return; }
+      var scope = select.closest("[data-shop-section]") || document;
+      var tab = scope.querySelectorAll("[data-shop-types] .shop__type")[parseInt(select.value, 10)];
+      if (tab) { tab.click(); }
+    });
+  }
+
   function initFeatures() {
     initQty();
     initGallery();
@@ -1451,6 +1469,7 @@
     initAccordions();
     initBackToTop();
     initInPageLinks();
+    initTypeSelect();
     initNewsletter();
     initCartDrawer();
     initPdpScroll();

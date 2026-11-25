@@ -18,7 +18,28 @@
       <nav class="site-header__nav" aria-label="Main">
         {%- if show_home -%}<a href="{{ routes.root_url }}">Home</a>{%- endif -%}
         {%- for link in linklists[section.settings.menu].links -%}
-          <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- comment -%} An item gets a hover dropdown when it has children in
+            admin → Navigation, or — with none — when it's the Shop link (pointing at
+            all products), which then lists the collections itself. See
+            snippets/header-submenu.liquid. {%- endcomment -%}
+          {%- liquid
+            assign auto_sub = false
+            if link.links.size == 0 and link.url == routes.all_products_collection_url
+              assign auto_sub = true
+            endif
+          -%}
+          {%- if link.links.size > 0 or auto_sub -%}
+            <div class="site-header__item">
+              <a href="{{ link.url }}" aria-haspopup="true">{{ link.title }}</a>
+              <div class="site-header__sub">
+                <div class="site-header__sub-panel">
+                  {%- render 'header-submenu', link: link, auto: auto_sub, all_label: section.settings.all_label -%}
+                </div>
+              </div>
+            </div>
+          {%- else -%}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- endif -%}
         {%- endfor -%}
       </nav>
     </div>
@@ -63,6 +84,18 @@
     {%- if show_home -%}<a href="{{ routes.root_url }}">Home</a>{%- endif -%}
     {%- for link in linklists[section.settings.menu].links -%}
       <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- comment -%} No hover on touch, so the same list sits open under its item. {%- endcomment -%}
+      {%- liquid
+        assign auto_sub = false
+        if link.links.size == 0 and link.url == routes.all_products_collection_url
+          assign auto_sub = true
+        endif
+      -%}
+      {%- if link.links.size > 0 or auto_sub -%}
+        <div class="site-header__drawer-sub">
+          {%- render 'header-submenu', link: link, auto: auto_sub, all_label: section.settings.all_label -%}
+        </div>
+      {%- endif -%}
     {%- endfor -%}
     {%- if shop.customer_accounts_enabled -%}
       <a href="{{ routes.account_url }}">Account</a>
@@ -87,6 +120,13 @@
       "label": "Add a Home link before the menu",
       "info": "Left out automatically if the menu already links to the homepage.",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "\"All products\" label in the Shop menu",
+      "info": "The Shop item lists your collections automatically. To choose and order them yourself, nest items under Shop in Online Store → Navigation.",
+      "default": "All Bags"
     }
   ]
 }
