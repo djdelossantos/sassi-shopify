@@ -1435,6 +1435,37 @@
     });
   }
 
+  // Header mega menu: panels open on hover / keyboard focus in CSS. This adds
+  // the ways to close one without moving away — the close button and Esc —
+  // which is also the only exit on touch screens. Dismissing marks the item
+  // .is-dismissed (CSS hides its panel) until the pointer leaves it, so the
+  // panel doesn't pop straight back open under a still-resting cursor. The
+  // header lives outside <main> and survives page swaps, so bind once.
+  var megaBound = false;
+  function initMegaMenu() {
+    if (megaBound) { return; }
+    var items = document.querySelectorAll(".site-header__nav .site-header__item");
+    if (!items.length) { return; }
+    megaBound = true;
+    var dismiss = function (item) {
+      item.classList.add("is-dismissed");
+      if (item.contains(document.activeElement)) { document.activeElement.blur(); }
+    };
+    items.forEach(function (item) {
+      var close = item.querySelector("[data-mega-close]");
+      if (close) { close.addEventListener("click", function () { dismiss(item); }); }
+      item.addEventListener("mouseleave", function () { item.classList.remove("is-dismissed"); });
+      // Tabbing back onto the item re-opens it.
+      item.addEventListener("keyup", function (e) { if (e.key === "Tab") { item.classList.remove("is-dismissed"); } });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") { return; }
+      items.forEach(function (item) {
+        if (item.matches(":hover") || item.contains(document.activeElement)) { dismiss(item); }
+      });
+    });
+  }
+
   // Shop page, mobile: the product-type dropdown stands in for the tab row. An
   // option's value is its tab's position, so choosing one just clicks that tab —
   // the tab's own handler does the filtering, history and active state. Bound
@@ -1470,6 +1501,7 @@
     initBackToTop();
     initInPageLinks();
     initTypeSelect();
+    initMegaMenu();
     initNewsletter();
     initCartDrawer();
     initPdpScroll();

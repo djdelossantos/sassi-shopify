@@ -784,14 +784,22 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .site-header__burger { display: none; }
   .site-header__nav { display: flex; gap: var(--space-24); font-weight: var(--font-weight-800); font-size: var(--font-size-16); }
   .site-header__nav a:hover { color: var(--color-bg-brand); }
-  /* Hover/keyboard dropdown under a main-menu item (snippets/header-submenu).
-     The 16px padding-top is a bridge: it keeps the pointer inside the item on its
-     way down to the panel, so the menu doesn't close in the gap. Always a white
-     panel with dark text, whatever the header is currently tinted over. */
-  .site-header__item { position: relative; }
+  /* ---- Mega menu (snippets/header-submenu) ----
+     A full-width white panel under the header with a column per menu group — the
+     footer's link columns, brought up into the header. Opens on hover or keyboard
+     focus; the close button and Esc dismiss it (theme.js initMegaMenu), which is
+     also the way out on touch screens, where there's no hover to leave.
+     The item is position:static, so the panel anchors to the fixed header and
+     spans its full width. The item's hit area is stretched down to the header's
+     bottom edge (padding plus an equal negative margin, so nothing moves) and the
+     panel starts exactly there — the pointer never crosses a gap that would
+     close it on the way down. */
+  .site-header__item {
+    position: static;
+    padding-bottom: var(--space-24); margin-bottom: calc(-1 * var(--space-24));
+  }
   .site-header__sub {
-    position: absolute; top: 100%; left: calc(-1 * var(--space-24));
-    padding-top: var(--space-16);
+    position: absolute; top: 100%; left: 0; right: 0;
     opacity: 0; visibility: hidden; transform: translateY(-4px);
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
   }
@@ -799,10 +807,57 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .site-header__item:focus-within .site-header__sub {
     opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
   }
+  /* Dismissed (close button / Esc) wins over hover until the pointer leaves. */
+  .site-header__item.is-dismissed .site-header__sub {
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
   .site-header__sub-panel {
+    position: relative;
     background: var(--color-bg-primary); color: var(--color-text-primary);
-    border: 1px solid var(--color-neutral-grey-35);
-    padding: var(--space-16) var(--space-24);
+    border-top: 1px solid var(--color-neutral-grey-35);
+    border-bottom: 1px solid var(--color-neutral-grey-35);
+    padding: var(--space-40) var(--space-40) var(--space-48);
+  }
+  /* One column per group at its natural width, 80 apart, starting on the 40px
+     gutter so the first column lines up with the first nav link. */
+  .site-header__sub-panel .submenu__groups {
+    display: grid; grid-auto-flow: column; grid-auto-columns: max-content;
+    gap: var(--space-80); justify-content: start;
+  }
+  /* Column headings take the footer's column-heading style (16 / 900 / upper),
+     so the header menu and the footer read as one set. */
+  .site-header__sub-panel .submenu__heading {
+    margin-bottom: var(--space-16);
+    font-size: var(--font-size-16); font-weight: var(--font-weight-900);
+    letter-spacing: 0; text-transform: uppercase; color: var(--color-text-primary);
+  }
+  .site-header__sub-panel .submenu__list a { padding: var(--space-8) 0; }
+  /* The open item stays marked in the nav, in the brand red the shop page uses
+     for its active tab — the reference's underline, in SASSi's terms. */
+  .site-header__item:not(.is-dismissed):hover > a,
+  .site-header__item:not(.is-dismissed):focus-within > a { color: var(--color-bg-brand); }
+  .site-header__mega-close {
+    position: absolute; top: var(--space-24); right: var(--space-40);
+    display: flex; color: var(--color-text-primary); transition: color 0.2s ease;
+  }
+  .site-header__mega-close:hover { color: var(--color-bg-brand); }
+  .site-header__mega-close .icon { width: 24px; height: 24px; }
+  /* While a panel is open the header joins it: a white bar with dark nav, icons
+     and logo, so header and panel read as one block even over the dark hero.
+     Specific enough to beat the per-section .on-dark tinting and the logo's
+     two-tone gradient; skipped while the (dark) search panel is open. */
+  .site-header:not(.is-search-open):has(.site-header__item:not(.is-dismissed):hover),
+  .site-header:not(.is-search-open):has(.site-header__item:not(.is-dismissed):focus-within) {
+    background: var(--color-bg-primary);
+  }
+  .site-header:not(.is-search-open):has(.site-header__item:not(.is-dismissed):hover) :is(.site-header__left, .site-header__icons),
+  .site-header:not(.is-search-open):has(.site-header__item:not(.is-dismissed):focus-within) :is(.site-header__left, .site-header__icons) {
+    color: var(--color-text-primary);
+  }
+  .site-header:not(.is-search-open):has(.site-header__item:not(.is-dismissed):hover) .site-header__logo-mark,
+  .site-header:not(.is-search-open):has(.site-header__item:not(.is-dismissed):focus-within) .site-header__logo-mark {
+    background: var(--color-text-primary);
   }
   /* equal-weight side groups so the logo lands on true centre */
   .site-header__left { width: auto; flex: 1 1 0; }
