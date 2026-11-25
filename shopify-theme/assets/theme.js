@@ -1483,6 +1483,10 @@
       var select = e.target.closest ? e.target.closest("[data-type-select]") : null;
       if (!select) { return; }
       var scope = select.closest("[data-shop-section]") || document;
+      // The visible label (the select itself is invisible) — update it now, so
+      // the choice shows at once rather than when the re-rendered grid arrives.
+      var current = select.parentNode.querySelector("[data-type-current]");
+      if (current) { current.textContent = select.options[select.selectedIndex].text; }
       var tab = scope.querySelectorAll("[data-shop-types] .shop__type")[parseInt(select.value, 10)];
       if (tab) { tab.click(); }
     });

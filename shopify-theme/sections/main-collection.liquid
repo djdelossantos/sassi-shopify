@@ -91,17 +91,34 @@
         {%- comment -%} Mobile: the same choices as a dropdown, since a row of tabs
           stops fitting as bag types are added. Each option's value is its tab's
           position, and choosing one clicks that tab (theme.js initTypeSelect), so
-          filtering, history and the active state all run through the one path. {%- endcomment -%}
-        <label class="visually-hidden" for="ShopTypeSelect">Product type</label>
-        <select class="field shop__type-select" id="ShopTypeSelect" data-type-select>
-          <option value="0"{% if type_filter.active_values.size == 0 %} selected{% endif %}>All Bags</option>
-          {%- assign opt = 0 -%}
-          {%- for v in type_filter.values -%}
-            {%- unless type_list contains v.value -%}{%- continue -%}{%- endunless -%}
-            {%- assign opt = opt | plus: 1 -%}
-            <option value="{{ opt }}"{% if v.active and type_filter.active_values.size == 1 %} selected{% endif %}>{{ v.label }}</option>
-          {%- endfor -%}
-        </select>
+          filtering, history and the active state all run through the one path.
+
+          Shown as plain text plus a caret, with the real <select> laid invisibly
+          over it. A native select is always as wide as its longest option, which
+          stranded the caret far from a short choice like "All Bags"; the visible
+          label is only as wide as the current choice. Tapping still opens the
+          phone's own picker, and assistive tech still meets a real select. {%- endcomment -%}
+        {%- liquid
+          assign type_current = 'All Bags'
+          for v in type_filter.values
+            if v.active and type_filter.active_values.size == 1
+              assign type_current = v.label
+            endif
+          endfor
+        -%}
+        <div class="shop__type-picker">
+          <span class="shop__type-current" aria-hidden="true" data-type-current>{{ type_current }}</span>
+          <label class="visually-hidden" for="ShopTypeSelect">Product type</label>
+          <select class="shop__type-select" id="ShopTypeSelect" data-type-select>
+            <option value="0"{% if type_filter.active_values.size == 0 %} selected{% endif %}>All Bags</option>
+            {%- assign opt = 0 -%}
+            {%- for v in type_filter.values -%}
+              {%- unless type_list contains v.value -%}{%- continue -%}{%- endunless -%}
+              {%- assign opt = opt | plus: 1 -%}
+              <option value="{{ opt }}"{% if v.active and type_filter.active_values.size == 1 %} selected{% endif %}>{{ v.label }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
       {%- else -%}
         {%- comment -%} Fallback until Product type is enabled in Search & Discovery:
           client-side tabs over the products on this page. {%- endcomment -%}
@@ -113,17 +130,20 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
-        <label class="visually-hidden" for="ShopTypeSelect">Product type</label>
-        <select class="field shop__type-select" id="ShopTypeSelect" data-type-select>
-          <option value="0" selected>All Bags</option>
-          {%- assign opt = 0 -%}
-          {%- for t in type_list -%}
-            {%- if t != blank -%}
-              {%- assign opt = opt | plus: 1 -%}
-              <option value="{{ opt }}">{{ t }}</option>
-            {%- endif -%}
-          {%- endfor -%}
-        </select>
+        <div class="shop__type-picker">
+          <span class="shop__type-current" aria-hidden="true" data-type-current>All Bags</span>
+          <label class="visually-hidden" for="ShopTypeSelect">Product type</label>
+          <select class="shop__type-select" id="ShopTypeSelect" data-type-select>
+            <option value="0" selected>All Bags</option>
+            {%- assign opt = 0 -%}
+            {%- for t in type_list -%}
+              {%- if t != blank -%}
+                {%- assign opt = opt | plus: 1 -%}
+                <option value="{{ opt }}">{{ t }}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
+        </div>
       {%- endif -%}
       <button class="shop__filters" data-filters-toggle aria-expanded="false" aria-controls="shop-filters">
         <span data-filters-label>Filters</span>

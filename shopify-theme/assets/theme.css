@@ -124,13 +124,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--color-obsidian
   font-size: var(--font-size-14); color: var(--field-color); cursor: pointer;
 }
 .choice input { flex: none; margin: 0; }
+/* The down-chevron every dropdown uses — one drawing, shared. */
+:root { --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2312100e' stroke-width='1.5'/%3E%3C/svg%3E"); }
 /* A .field that's a <select>: the OS draws its own arrow (and on some platforms
    its own border) until appearance is reset, so reset it and draw an obsidian
    chevron back in — the same one the Affiliate form's dropdown uses. */
 select.field {
   -webkit-appearance: none; -moz-appearance: none; appearance: none;
   padding-right: var(--space-40); cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2312100e' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: var(--icon-chevron-down);
   background-repeat: no-repeat; background-position: right var(--space-16) center;
 }
 
@@ -1652,10 +1654,34 @@ a.shop__type { text-decoration: none; white-space: nowrap; }
    stops fitting once there are more than a handful of bag types. Only real tab
    rows ([data-shop-types]) give way — the empty placeholder that keeps Filters
    pinned right when there are no tabs stays. */
-.shop__type-select { display: none; }
+/* Unboxed: just the current choice and a caret, set like the Filters link it
+   sits opposite (14px, regular, primary) and flush left, so it lines up with the
+   page title above. The caret follows the visible label, which is only as wide
+   as the current choice. The real <select> sits invisibly on top of the label
+   (a native select is as wide as its longest option, which stranded the caret),
+   so a tap still opens the phone's own picker. 44px tall is an invisible tap
+   target, not a box. */
+.shop__type-picker { position: relative; display: none; align-items: center; height: 44px; min-width: 0; }
+.shop__type-current {
+  padding-right: var(--space-24);
+  background: var(--icon-chevron-down) no-repeat right center;
+  font-size: var(--font-size-14); color: var(--color-text-primary); white-space: nowrap;
+}
+/* 16px on purpose: iOS zooms the page when a control under 16px is focused.
+   The select is invisible, so its size never shows. */
+.shop__type-select {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  font-family: inherit; font-size: var(--font-size-16);
+}
+/* Keyboard focus lands on the invisible select — mark it on the label instead. */
+.shop__type-picker:has(.shop__type-select:focus-visible) .shop__type-current {
+  text-decoration: underline; text-underline-offset: 4px;
+}
 @media (max-width: 899px) {
   .shop__types[data-shop-types] { display: none; }
-  .shop__type-select { display: block; width: auto; flex: 0 1 220px; min-width: 0; }
+  .shop__type-picker { display: inline-flex; }
   .shop__toolbar { align-items: center; }
 }
 /* Mobile: the panel is a plain stacked block that collapses to nothing. */
