@@ -87,13 +87,20 @@
       {%- else -%}
         <p class="product-card__price">{{ product.price | money }}</p>
       {%- endif -%}
+      {%- comment -%} At most three dots, then the full count ("9 colors"). The dots
+        aren't clickable — they're a hint of the range, not a picker — and nine of
+        them crowded the card. The three shown are the first in the product's own
+        colour order, so reordering the colours in admin chooses them. The count
+        shows on every card, however few colours, so the rows all read the same. {%- endcomment -%}
       {%- if color_option -%}
+        {%- assign color_total = color_option.values.size -%}
         <span class="product-card__swatches">
-          {%- for v in color_option.values -%}
+          {%- for v in color_option.values limit: 3 -%}
             {%- capture sw_style -%}{% render 'swatch-style', value: v %}{%- endcapture -%}
             {%- assign vname = v.name | default: v -%}
             <span class="dot" style="{{ sw_style | strip }}" title="{{ vname | escape }}"></span>
           {%- endfor -%}
+          <span class="product-card__color-count">{{ color_total }} {% if color_total == 1 %}color{% else %}colors{% endif %}</span>
         </span>
       {%- endif -%}
     </div>

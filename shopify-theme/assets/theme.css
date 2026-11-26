@@ -542,7 +542,18 @@ html.has-gsap .affiliate__rule { transform: scaleX(0); }
 /* __note is the card's secondary line when it isn't a price (a tagline, a spec)
    — same type step as the price, so the card keeps exactly two text sizes. */
 .product-card__price,
-.product-card__note { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+.product-card__note,
+.product-card__color-count { font-size: var(--font-size-12); color: var(--color-text-secondary); }
+/* "9 colors" after the (at most three) dots — same step as the price, one
+   line, a little extra air after the last dot. */
+.product-card__color-count { margin-left: 2px; white-space: nowrap; }
+/* Phones: a 158–173px card can't fit price, three dots and "9 colors" on one
+   line — measured, it overflowed the card on most products. So the colours get
+   their own line under the price, on every card (not just the ones that
+   overflow) so neighbouring cards stay level. Desktop keeps the single row. */
+@media (max-width: 899px) {
+  .product-card__info { flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+}
 .product-card__note { line-height: 1.4; }
 .product-card__swatches { display: inline-flex; gap: 6px; align-items: center; }
 /* matches the Figma Color Swatch component (16x16) */
@@ -945,7 +956,8 @@ html.has-gsap .reveal { opacity: 0; transform: translateY(24px); }
   .product-card__meta { padding: 0 var(--space-16); }
   .product-card__title { font-size: var(--font-size-18); }
   .product-card__price,
-  .product-card__note { font-size: var(--font-size-14); }
+  .product-card__note,
+  .product-card__color-count { font-size: var(--font-size-14); }
 
   /* full viewport; top block / closer / copyright distribute down the page.
      min-height (not height) so wide viewports — where the closer line's
