@@ -243,7 +243,14 @@ Headless Chrome screenshots work intermittently:
       and rate card exist. SASSi Office location was **deactivated** 2026-12-07 and its inventory
       moved to the warehouse (all variants had been stocked only at the office, which made every
       variant unavailable once the warehouse started shipping). Test theme: add to cart + drawer
-      ("Subtotal", "VAT included. Shipping calculated at checkout.") verified working. Shipping admin also warned "2 apps are
+      ("Subtotal", "VAT included. Shipping calculated at checkout.") verified working.
+      **Payments (found 2026-12-07):** iPay88 Philippines Online Payment already installed in
+      *Test mode* (likely set up by DJ's colleague; confirm whether SASSi has an iPay88 account,
+      which could replace PayMongo). PayPal listed but Inactive. Test checkout on the TEST theme:
+      ₱3,990 + ₱600 shipping = ₱4,590, "Including ₱427.50 in taxes" (VAT on product only),
+      correct. "Pay now" redirected to sandbox.ipay88.com.ph, which returned a CloudFront **403
+      "request blocked"** from DJ's US connection (probably a non-PH block or sandbox config);
+      no order was created. Retest from a PH connection or ask iPay88. Shipping admin also warned "2 apps are
       incompatible with Markets"; check before Shopify moves shipping into Markets (July 1, 2027).
       PDP add-to-cart now shows Shopify's 422 message under the button instead of falling back to
       a native post (network errors still fall back). Pushed to the TEST theme 2026-12-07 (with the
