@@ -214,6 +214,13 @@ Headless Chrome screenshots work intermittently:
       Status 2026-12-06: client has no J&T account yet, so they'll open a **J&T VIP** account
       (form on jtexpress.ph). Shipping setup waits for that; DJ's team will help the client record
       packed weights per bag type. Confirm the Chinabank payout account is in the business name.
+      PayMongo self sign-up was **paused** (2026-12-06): DJ joined the notify list / Talk to Sales;
+      fall back to Xendit if that stalls.
+      Done 2026-12-06 in admin: business details, policies (published), checkout requires the
+      shipping phone number, Philippines tax = 12% VAT with "include tax in prices" ON (all
+      verified, only the phone setting was changed). Open questions: VAT on shipping (ask the
+      client's accountant); store phone 0956 816 0004 vs policies' +63 956 815 9975; the
+      policies' "Shipping starts at ₱600" must match the J&T rates once known.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
