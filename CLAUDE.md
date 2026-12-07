@@ -170,7 +170,7 @@ Headless Chrome screenshots work intermittently:
 - **Git:** all work is on branch `theme-pages-and-shared-form-field`, pushed to GitHub on
   2026-12-06 (in sync with `origin`). It hasn't been merged into `master` yet. A PR into
   `master` would also trigger the Pages rebuild of the frozen `site/`, which is harmless.
-- Working tree clean (apart from this file).
+- Working tree clean.
 
 ### Recent work (newest first)
 - 2026-11-25: product cards show ≤3 colour dots then "N colors"; on mobile, the Shop page gets
