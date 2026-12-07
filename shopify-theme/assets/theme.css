@@ -693,6 +693,8 @@ html.has-gsap .affiliate__rule { transform: scaleX(0); }
 .swatch--red { background: var(--color-sassi-red-100); }
 .swatch.is-active { outline: 1px solid var(--color-obsidian-black-100); outline-offset: 2px; }
 .pdp__buy { display: flex; flex-direction: column; gap: 12px; }
+.pdp__error { margin: 0; font-size: var(--font-size-14); color: var(--color-text-primary); border-left: 3px solid var(--color-sassi-red-100); padding-left: 10px; }
+.pdp__error[hidden] { display: none; }
 .qty {
   display: flex; align-items: center; justify-content: space-between;
   width: 100%; height: 48px; padding: 0 var(--space-16);

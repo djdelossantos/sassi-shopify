@@ -328,27 +328,48 @@
       if (sel) { sel.addEventListener("change", update); }
     });
 
-    // Add to bag without leaving the page, then slide the drawer in. If the
-    // request fails we fall back to a normal form post so the shopper is never
-    // stuck with a button that silently does nothing.
+    // Add to bag without leaving the page, then slide the drawer in. When Shopify
+    // refuses the add (422: sold out, not enough stock, can't ship there) its
+    // message is shown under the button. Any other failure falls back to a normal
+    // form post so the shopper is never stuck with a button that does nothing.
+    var addError = form && form.querySelector("[data-add-error]");
+    var showAddError = function (msg) {
+      if (!addError) { return; }
+      addError.textContent = msg || "";
+      addError.hidden = !msg;
+    };
     if (form) form.addEventListener("submit", function (e) {
       if (!document.querySelector("[data-cart-drawer]")) { return; } // no drawer: native post
       e.preventDefault();
+      showAddError("");
       var busyLabel = addLabel ? addLabel.textContent : "";
+      var done = function () {
+        if (addBtn) { addBtn.disabled = false; }
+        if (addLabel) { addLabel.textContent = busyLabel; }
+      };
       if (addBtn) { addBtn.disabled = true; }
       fetch("/cart/add.js", {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(form)
       })
-        .then(function (res) { return res.ok ? res.json() : Promise.reject(res); })
-        .then(function () { return cartDrawer.refresh(); })
-        .then(function () {
-          cartDrawer.open();
-          if (addBtn) { addBtn.disabled = false; }
-          if (addLabel) { addLabel.textContent = busyLabel; }
+        .then(function (res) {
+          if (res.ok) { return res.json(); }
+          if (res.status === 422) {
+            return res.json().then(function (data) {
+              var err = new Error((data && (data.description || data.message)) || "");
+              err.refused = true;
+              throw err;
+            });
+          }
+          return Promise.reject(res);
         })
-        .catch(function () { form.submit(); });
+        .then(function () { return cartDrawer.refresh(); })
+        .then(function () { cartDrawer.open(); done(); })
+        .catch(function (err) {
+          if (err && err.refused && err.message) { showAddError(err.message); done(); return; }
+          form.submit();
+        });
     });
 
     update();

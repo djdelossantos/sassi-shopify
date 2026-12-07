@@ -233,7 +233,15 @@ Headless Chrome screenshots work intermittently:
       St) = registered business address only** (shipping off, correct). Both show Shipping
       "Off" until step 5 creates shipping zones. Warehouse address fixed 2026-12-07 to "15 AND 17
       JMTM BLDG. SOLER ST. BRGY. 293 ZONE 28, 1006 Manila" (postcode 1006 confirmed; the location
-      *name* still carries the old "1200 MANILA" text, internal only).
+      *name* was then renamed by DJ).
+      **Test theme** "SASSi - Checkout TEST (do not publish)" = **#168694055141** (duplicate of
+      live, 2026-12-07) with Marketplace buying OFF. Preview:
+      https://sassirabbit.com/?preview_theme_id=168694055141
+      Cart adds return 422 "already sold out" until shipping zones exist: the General shipping
+      profile had "0 of 2 locations, 0 zones" (2026-12-07). Shipping admin also warned "2 apps are
+      incompatible with Markets"; check before Shopify moves shipping into Markets (July 1, 2027).
+      PDP add-to-cart now shows Shopify's 422 message under the button instead of falling back to
+      a native post (network errors still fall back).
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.

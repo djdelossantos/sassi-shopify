@@ -197,6 +197,7 @@
           <span class="btn__label">{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
           <span class="btn__icon">{% render 'icon', name: 'arrow-up-right' %}</span>
         </button>
+        <p class="pdp__error" data-add-error role="alert" hidden></p>
       </div>
     {%- endform -%}
     {%- endif -%}
