@@ -1839,7 +1839,12 @@ a.shop__type { text-decoration: none; white-space: nowrap; }
 }
 /* <strong> would otherwise pull the number back to bold */
 .cart-drawer__total strong { font-weight: var(--font-weight-600); }
-.cart-drawer__tax { font-size: var(--font-size-14); opacity: 0.6; margin-top: 4px; }
+.cart-drawer__line, .cart__line {
+  display: flex; justify-content: space-between; gap: var(--space-16);
+  font-size: var(--font-size-14); margin: 4px 0 0;
+}
+.cart-drawer__line { opacity: 0.7; }
+.cart__line { color: var(--color-text-secondary); }
 .cart-drawer__checkout { width: 100%; margin-top: var(--space-16); }
 
 .cart-drawer__empty {

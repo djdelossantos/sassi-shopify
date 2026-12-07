@@ -265,7 +265,12 @@ Headless Chrome screenshots work intermittently:
       a native post (network errors still fall back). Pushed to the TEST theme 2026-12-07 (with the
       cart Subtotal/VAT note) and verified; **not yet on live**, so push these at go-live:
       sections/main-product.liquid, cart-drawer.liquid, main-cart.liquid, assets/theme.js,
-      assets/theme.css, locales/en.default.json.
+      assets/theme.css, locales/en.default.json, snippets/cart-summary-lines.liquid,
+      config/settings_schema.json.
+      Cart drawer + /cart show a breakdown (2026-12-07): Subtotal, "VAT (12%) included ₱x",
+      "Shipping: Calculated at checkout" (snippet `cart-summary-lines`; rate = theme setting
+      Cart > VAT rate, default 12, rounded to the centavo). Checkout itself shows "Including ₱x in
+      taxes" under the total; its layout can't be changed on the Basic plan.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.

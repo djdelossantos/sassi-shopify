@@ -41,7 +41,10 @@
       "close": "Close cart",
       "continue_shopping": "Continue shopping",
       "taxes_included_shipping_at_checkout": "VAT included. Shipping calculated at checkout.",
-      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout."
+      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout.",
+      "vat_included": "VAT ({{ rate }}%) included",
+      "shipping": "Shipping",
+      "shipping_at_checkout": "Calculated at checkout"
     }
   }
 }

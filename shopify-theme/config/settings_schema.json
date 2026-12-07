@@ -74,5 +74,20 @@
         "label": "TikTok Shop"
       }
     ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Prices include VAT. The cart shows how much of the subtotal is VAT, using this rate. Checkout always shows Shopify's own tax figure."
+      },
+      {
+        "type": "number",
+        "id": "vat_rate",
+        "label": "VAT rate (%)",
+        "default": 12
+      }
+    ]
   }
 ]

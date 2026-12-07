@@ -1,0 +1,17 @@
+{%- comment -%}
+  VAT + shipping lines under the cart subtotal. Prices are VAT-inclusive, so the
+  VAT share is subtotal x rate / (100 + rate), using the "VAT rate" theme setting.
+  It's the same figure checkout shows for a single-rate country like the PH;
+  checkout stays the source of truth. Usage: render 'cart-summary-lines', class: 'cart-drawer'
+{%- endcomment -%}
+{%- if cart.taxes_included -%}
+  {%- assign vat_rate = settings.vat_rate | default: 12 -%}
+  {%- assign vat_base = 100 | plus: vat_rate -%}
+  {%- assign vat_half = vat_base | divided_by: 2 -%}
+  {%- comment -%} + half the divisor so the integer division rounds to the nearest centavo, like checkout {%- endcomment -%}
+  {%- assign vat_cents = cart.total_price | times: vat_rate | plus: vat_half | divided_by: vat_base -%}
+  <p class="{{ class }}__line"><span>{{ 'cart.general.vat_included' | t: rate: vat_rate }}</span><span>{{ vat_cents | money }}</span></p>
+  <p class="{{ class }}__line"><span>{{ 'cart.general.shipping' | t }}</span><span>{{ 'cart.general.shipping_at_checkout' | t }}</span></p>
+{%- else -%}
+  <p class="{{ class }}__line">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+{%- endif -%}

@@ -32,7 +32,7 @@
         </ul>
         <div class="cart__footer">
           <p class="cart__subtotal">{{ 'cart.general.subtotal' | t }}: <strong>{{ cart.total_price | money }}</strong></p>
-          <p class="cart__tax">{%- if cart.taxes_included -%}{{ 'cart.general.taxes_included_shipping_at_checkout' | t }}{%- else -%}{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}{%- endif -%}</p>
+          {% render 'cart-summary-lines', class: 'cart' %}
           <button type="submit" name="update" class="btn btn--outline"><span class="btn__label">Update</span></button>
           <button type="submit" name="checkout" class="btn btn--dark"><span class="btn__label">{{ 'cart.general.checkout' | t }}</span><span class="btn__icon">{% render 'icon', name: 'arrow-up-right' %}</span></button>
         </div>
