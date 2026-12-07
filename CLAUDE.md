@@ -237,8 +237,13 @@ Headless Chrome screenshots work intermittently:
       **Test theme** "SASSi - Checkout TEST (do not publish)" = **#168694055141** (duplicate of
       live, 2026-12-07) with Marketplace buying OFF. Preview:
       https://sassirabbit.com/?preview_theme_id=168694055141
-      Cart adds return 422 "already sold out" until shipping zones exist: the General shipping
-      profile had "0 of 2 locations, 0 zones" (2026-12-07). Shipping admin also warned "2 apps are
+      Shipping (2026-12-07): General profile fulfils from **SASSi Warehouse (Soler St)** only, one
+      zone "Philippines (temporary - replace with J&T)", rate "Standard shipping" ₱600 flat,
+      2-7 business days. **Temporary**: replace with J&T rates (weight-based) once the VIP account
+      and rate card exist. SASSi Office location was **deactivated** 2026-12-07 and its inventory
+      moved to the warehouse (all variants had been stocked only at the office, which made every
+      variant unavailable once the warehouse started shipping). Test theme: add to cart + drawer
+      ("Subtotal", "VAT included. Shipping calculated at checkout.") verified working. Shipping admin also warned "2 apps are
       incompatible with Markets"; check before Shopify moves shipping into Markets (July 1, 2027).
       PDP add-to-cart now shows Shopify's 422 message under the button instead of falling back to
       a native post (network errors still fall back). Pushed to the TEST theme 2026-12-07 (with the
