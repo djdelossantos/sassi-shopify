@@ -241,7 +241,10 @@ Headless Chrome screenshots work intermittently:
       profile had "0 of 2 locations, 0 zones" (2026-12-07). Shipping admin also warned "2 apps are
       incompatible with Markets"; check before Shopify moves shipping into Markets (July 1, 2027).
       PDP add-to-cart now shows Shopify's 422 message under the button instead of falling back to
-      a native post (network errors still fall back).
+      a native post (network errors still fall back). Pushed to the TEST theme 2026-12-07 (with the
+      cart Subtotal/VAT note) and verified; **not yet on live**, so push these at go-live:
+      sections/main-product.liquid, cart-drawer.liquid, main-cart.liquid, assets/theme.js,
+      assets/theme.css, locales/en.default.json.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
