@@ -250,7 +250,14 @@ Headless Chrome screenshots work intermittently:
       ₱3,990 + ₱600 shipping = ₱4,590, "Including ₱427.50 in taxes" (VAT on product only),
       correct. "Pay now" redirected to sandbox.ipay88.com.ph, which returned a CloudFront **403
       "request blocked"** from DJ's US connection (probably a non-PH block or sandbox config);
-      no order was created. Retest from a PH connection or ask iPay88. Shipping admin also warned "2 apps are
+      no order was created. iPay88 has no app installed and no account behind it (DJ didn't set
+      it up; likely left over from store setup): **turn it off when PayMongo is connected**.
+      Shopify's **Test payment gateway** (Bogus) activated 2026-12-07 and a full test order placed:
+      **#1001** (Confirmation E1DM4NXXY), TEST ORDER, Atreus Black, ₱4,590, Paid/Unfulfilled,
+      email to hello@sassirabbit.com. **Before go-live: deactivate the Test payment gateway and
+      cancel/archive #1001.** Real orders will start at #1002.
+      Installed apps (2026-12-07): BigSeller, Forms, Search & Discovery, J&T Philippines (poorly
+      rated, unused; decide once the J&T account exists), Messaging. Shipping admin also warned "2 apps are
       incompatible with Markets"; check before Shopify moves shipping into Markets (July 1, 2027).
       PDP add-to-cart now shows Shopify's 422 message under the button instead of falling back to
       a native post (network errors still fall back). Pushed to the TEST theme 2026-12-07 (with the
