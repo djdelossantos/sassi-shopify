@@ -221,6 +221,15 @@ Headless Chrome screenshots work intermittently:
       verified, only the phone setting was changed). Decided: no VAT on shipping fees ("Charge
       tax on shipping" stays OFF). Client's phone is +63 956 815 9975 (store contact fixed
       2026-12-06). Still open: the policies' "Shipping starts at ₱600" must match J&T rates.
+      **Stock: one shared pile across Shopee/Lazada/TikTok/Shopify, synced with BigSeller**
+      (decided 2026-12-07). Test BigSeller account registered on DJ's phone; Shopify store
+      `xshymz-0f` authorized there (app installed 2026-12-07). Free plan caps at **3 stores**
+      (shows 1/3), so the 4th needs a paid plan (Basic, $30.66/mo on the App Store listing).
+      BigSeller advises one store per ERP, so disconnect from the test account before connecting
+      to a final client-owned account. Marketplace connections are handed to DJ's colleague.
+      All 13 products / 60 variants were "Inventory not tracked" as of 2026-12-07; turn tracking
+      on (and enter counts at the shipping location) before go-live. Locations: Soler St (JMTM
+      Bldg, default) and SASSi Office (Alvarado St); which one ships is still to confirm.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
