@@ -211,6 +211,9 @@ Headless Chrome screenshots work intermittently:
       portal and paste tracking numbers). Marketplace links go away at launch, but keep the
       `marketplace_mode` setting and snippet as the one-click fallback; don't delete them.
       Cart drawer/cart now read "Subtotal" + "VAT included. Shipping calculated at checkout."
+      Status 2026-12-06: client has no J&T account yet, so they'll open a **J&T VIP** account
+      (form on jtexpress.ph). Shipping setup waits for that; DJ's team will help the client record
+      packed weights per bag type. Confirm the Chinabank payout account is in the business name.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
