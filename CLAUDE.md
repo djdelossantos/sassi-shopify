@@ -228,8 +228,11 @@ Headless Chrome screenshots work intermittently:
       BigSeller advises one store per ERP, so disconnect from the test account before connecting
       to a final client-owned account. Marketplace connections are handed to DJ's colleague.
       All 13 products / 60 variants were "Inventory not tracked" as of 2026-12-07; turn tracking
-      on (and enter counts at the shipping location) before go-live. Locations: Soler St (JMTM
-      Bldg, default) and SASSi Office (Alvarado St); which one ships is still to confirm.
+      on (and enter counts at the shipping location) before go-live. Locations: **Soler St (JMTM
+      Bldg) = warehouse**, the default location, ships online orders; **SASSi Office (Alvarado
+      St) = registered business address only** (shipping off, correct). Both show Shipping
+      "Off" until step 5 creates shipping zones. Warehouse address line reads "...ZONE 28 1200
+      MANILA" with postcode 1006: ask the client to confirm the real postcode before J&T pickups.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
