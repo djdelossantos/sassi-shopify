@@ -254,8 +254,10 @@ Headless Chrome screenshots work intermittently:
       it up; likely left over from store setup): **turn it off when PayMongo is connected**.
       Shopify's **Test payment gateway** (Bogus) activated 2026-12-07 and a full test order placed:
       **#1001** (Confirmation E1DM4NXXY), TEST ORDER, Atreus Black, ₱4,590, Paid/Unfulfilled,
-      email to hello@sassirabbit.com. **Before go-live: deactivate the Test payment gateway and
-      cancel/archive #1001.** Real orders will start at #1002.
+      email to hello@sassirabbit.com. Cleanup done 2026-12-07: Test payment gateway
+      **deactivated**, #1001 **canceled** (refund "Later", no customer email, staff note) and
+      **archived**. Real orders will start at #1002. The order showed "Items 0.0 kg": product
+      weights are still empty (needed for J&T weight-based rates).
       Installed apps (2026-12-07): BigSeller, Forms, Search & Discovery, J&T Philippines (poorly
       rated, unused; decide once the J&T account exists), Messaging. Shipping admin also warned "2 apps are
       incompatible with Markets"; check before Shopify moves shipping into Markets (July 1, 2027).
