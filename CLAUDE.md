@@ -203,9 +203,14 @@ Headless Chrome screenshots work intermittently:
       pickers; no code change.
 - [ ] BIR page: the real seal/QR image is to be uploaded in the editor.
 - [ ] Delete the redundant preview theme #166556565733 (ask first).
-- [ ] **Checkout setup**, walked through step by step for DJ: PayMongo (or Xendit), shipping
-      zones, taxes/duties, then switch Marketplace buying off. After that, PayPal/Wise for
-      international buyers.
+- [ ] **Checkout setup** (started 2026-12-06), walked through step by step for DJ. Decisions:
+      **PayMongo** (client applies as DTI sole prop: DTI cert, BIR COR, owner's ID; payout bank
+      account must be in the registered business name). SASSi is **VAT-registered**: prices are
+      VAT-inclusive (Settings > Taxes: "All prices include tax", 12%). Shipping via **J&T**, using
+      Shopify's own zone/weight rates (the J&T Shopify app is poorly rated; book pickups in J&T's
+      portal and paste tracking numbers). Marketplace links go away at launch, but keep the
+      `marketplace_mode` setting and snippet as the one-click fallback; don't delete them.
+      Cart drawer/cart now read "Subtotal" + "VAT included. Shipping calculated at checkout."
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.

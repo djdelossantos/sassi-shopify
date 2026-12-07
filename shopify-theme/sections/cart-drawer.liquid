@@ -70,10 +70,10 @@
 
       <footer class="cart-drawer__foot">
         <div class="cart-drawer__total">
-          <span>Total</span>
+          <span>{{ 'cart.general.subtotal' | t }}</span>
           <strong>{{ cart.total_price | money }}</strong>
         </div>
-        <p class="cart-drawer__tax">Taxes calculated at checkout</p>
+        <p class="cart-drawer__tax">{%- if cart.taxes_included -%}{{ 'cart.general.taxes_included_shipping_at_checkout' | t }}{%- else -%}{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}{%- endif -%}</p>
         <form action="{{ routes.cart_url }}" method="post">
           {%- comment -%} btn--light on the dark panel — btn--dark would disappear into it. {%- endcomment -%}
           <button type="submit" name="checkout" class="btn btn--light cart-drawer__checkout">
