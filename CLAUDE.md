@@ -231,8 +231,9 @@ Headless Chrome screenshots work intermittently:
       on (and enter counts at the shipping location) before go-live. Locations: **Soler St (JMTM
       Bldg) = warehouse**, the default location, ships online orders; **SASSi Office (Alvarado
       St) = registered business address only** (shipping off, correct). Both show Shipping
-      "Off" until step 5 creates shipping zones. Warehouse address line reads "...ZONE 28 1200
-      MANILA" with postcode 1006: ask the client to confirm the real postcode before J&T pickups.
+      "Off" until step 5 creates shipping zones. Warehouse address fixed 2026-12-07 to "15 AND 17
+      JMTM BLDG. SOLER ST. BRGY. 293 ZONE 28, 1006 Manila" (postcode 1006 confirmed; the location
+      *name* still carries the old "1200 MANILA" text, internal only).
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
