@@ -218,9 +218,9 @@ Headless Chrome screenshots work intermittently:
       fall back to Xendit if that stalls.
       Done 2026-12-06 in admin: business details, policies (published), checkout requires the
       shipping phone number, Philippines tax = 12% VAT with "include tax in prices" ON (all
-      verified, only the phone setting was changed). Open questions: VAT on shipping (ask the
-      client's accountant); store phone 0956 816 0004 vs policies' +63 956 815 9975; the
-      policies' "Shipping starts at ₱600" must match the J&T rates once known.
+      verified, only the phone setting was changed). Decided: no VAT on shipping fees ("Charge
+      tax on shipping" stays OFF). Client's phone is +63 956 815 9975 (store contact fixed
+      2026-12-06). Still open: the policies' "Shipping starts at ₱600" must match J&T rates.
 - [ ] After checkout: the affiliate app (UpPromote), per standing instruction 3.
 - [ ] Not confirmed recently, so check before assuming: the `footer-socials` menu, category
       collections, and full product metafields (`custom.*_url`) on every product.
